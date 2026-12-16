@@ -1,0 +1,226 @@
+"""主入口：构建股票池 -> 下载行情 -> 检测信号 -> 生成 docs/data.js。
+
+用法：
+    python -m pipeline.update --market all   # 美股+港股
+    python -m pipeline.update --market hk    # 仅港股（港股收盘后运行）
+    python -m pipeline.update --market us    # 仅美股（美股收盘后运行）
+
+幂等合并：只更新指定市场的数据块，保留 data.js 中另一市场的既有结果。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+
+from . import quotes, signals
+from .universe import get_universe
+
+log = logging.getLogger("update")
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_JS = ROOT / "app" / "data.js"
+
+MIN_SUCCESS_RATE = 0.80   # 行情下载成功率低于此值则不更新（保留旧数据）
+SERIES_DAYS = 130         # 输出序列长度（交易日）
+
+MARKET_LABEL = {
+    "US": "美股 · 罗素1000",
+    "HK": "港股 · 市值≥100亿港元",
+}
+# 当地时区与收盘确认时间（收盘 16:00 + 20 分钟数据落定缓冲）
+MARKET_TZ = {"US": "America/New_York", "HK": "Asia/Hong_Kong"}
+CLOSE_CONFIRM = (16, 20)
+
+
+def drop_incomplete_today(market: str, data: dict[str, pd.DataFrame]) -> None:
+    """当地收盘前运行时，剔除当日未完成的半成品 K 线。
+    仅在最后一根 bar 的日期等于当地今天且现在未到收盘确认点时触发。"""
+    now = datetime.now(ZoneInfo(MARKET_TZ[market]))
+    if (now.hour, now.minute) >= CLOSE_CONFIRM:
+        return
+    today = now.date()
+    dropped = 0
+    for t in list(data):
+        df = data[t]
+        if len(df) and df.index[-1].date() == today:
+            data[t] = df.iloc[:-1]
+            dropped += 1
+    if dropped:
+        log.info("[%s] 当地尚未收盘确认，剔除当日半成品 bar: %d 只", market, dropped)
+
+
+def _round_px(v: float) -> float:
+    if v >= 100:
+        return round(v, 2)
+    if v >= 1:
+        return round(v, 3)
+    return round(v, 4)
+
+
+def build_series(df: pd.DataFrame) -> dict:
+    """输出前端图表所需的最近 SERIES_DAYS 个交易日序列。"""
+    sub = df.tail(SERIES_DAYS)
+    rsi = signals.wilder_rsi(df["close"]).tail(SERIES_DAYS)
+    dates = sub.index.strftime("%Y-%m-%d").tolist()
+    ohlc = [
+        [_round_px(o), _round_px(c), _round_px(l), _round_px(h)]
+        for o, c, l, h in zip(sub["open"], sub["close"], sub["low"], sub["high"])
+    ]
+    return {
+        "dates": dates,
+        "ohlc": ohlc,
+        "close": [_round_px(v) for v in sub["close"]],
+        "vol": [int(v) for v in sub["volume"]],
+        "rsi": [None if pd.isna(v) else round(float(v), 1) for v in rsi],
+    }
+
+
+def run_market(market: str) -> dict | None:
+    """跑一个市场的完整筛选，返回 data.js 中该市场的数据块。"""
+    uni = get_universe(market)
+    tickers = uni["ticker"].tolist()
+    exchanges = (uni.set_index("ticker")["exchange"].to_dict()
+                 if "exchange" in uni.columns else None)
+    log.info("[%s] 股票池 %d 只，开始下载行情…", market, len(tickers))
+    data, failed = quotes.download_quotes(market, tickers, exchanges)
+    rate = len(data) / max(1, len(tickers))
+    log.info("[%s] 行情成功率 %.1f%% (%d/%d)",
+             market, rate * 100, len(data), len(tickers))
+    if rate < MIN_SUCCESS_RATE:
+        log.error("[%s] 成功率低于 %.0f%%，放弃本次更新", market,
+                  MIN_SUCCESS_RATE * 100)
+        return None
+
+    drop_incomplete_today(market, data)
+    info = uni.set_index("ticker")
+    # 对齐市场截止日：以众数交易日为准，截断个别股票多出的尾盘/脏数据
+    last_days = [df.index[-1] for df in data.values()]
+    if last_days:
+        modal_day = pd.Series(last_days).dt.normalize().mode().iloc[0]
+        for t in list(data):
+            df = data[t]
+            if df.index[-1].normalize() > modal_day:
+                data[t] = df[df.index.normalize() <= modal_day]
+    out_signals: list[dict] = []
+    series: dict[str, dict] = {}
+    cutoff = ""
+    # 历史成功率（固定 5 日口径回测）：扫全部股票的历史事件，
+    # 不只当前有信号的股票；口径见 signals.historical_events。
+    sr_win = 0
+    sr_n = 0
+    sr_from = ""
+    sr_to = ""
+    for t, df in data.items():
+        if df.index[-1].strftime("%Y-%m-%d") > cutoff:
+            cutoff = df.index[-1].strftime("%Y-%m-%d")
+        try:
+            for ev in signals.historical_events(df):
+                sr_n += 1
+                sr_win += 1 if ev["win"] else 0
+                if not sr_from or ev["d2"] < sr_from:
+                    sr_from = ev["d2"]
+                if ev["d2"] > sr_to:
+                    sr_to = ev["d2"]
+        except Exception as e:  # noqa: BLE001
+            log.debug("[%s] %s 历史事件扫描异常: %s", market, t, e)
+        try:
+            sig = signals.detect_stock(df)
+        except Exception as e:  # noqa: BLE001
+            log.debug("[%s] %s 检测异常: %s", market, t, e)
+            continue
+        if sig is None:
+            continue
+        row = info.loc[t]
+        sig["ticker"] = t
+        sig["name"] = str(row["name"])
+        if market == "HK" and "mcap" in row and pd.notna(row["mcap"]):
+            sig["mc"] = f"{row['mcap'] / 1e8:.0f}亿"
+        out_signals.append(sig)
+        series[t] = build_series(df)
+
+    out_signals.sort(key=lambda s: (s["age"], -s["lift"]))
+    # stats：历史成功率（信号后 5 个交易日未跌破才算成，只统计
+    # 已满 5 日的事件，每事件进账、同股 10 日内去重）。当前股票
+    # 池回测，有幸存者偏差。注意与 block["failed"]（行情下载
+    # 失败只数）无关。sr5 为 0-1 小数，无样本时为 None。
+    stats = {
+        "sr5": round(sr_win / sr_n, 4) if sr_n else None,
+        "sr5_n": sr_n,
+        "sr5_win": sr_win,
+        "sr5_horizon": signals.SR_HORIZON,
+        "sr5_from": sr_from,
+        "sr5_to": sr_to,
+    }
+    block = {
+        "label": MARKET_LABEL[market],
+        "cutoff": cutoff,
+        "universe": len(tickers),
+        "scanned": len(data),
+        "failed": len(failed),
+        "stats": stats,
+        "signals": out_signals,
+        "series": series,
+    }
+    log.info("[%s] 信号 %d 只（周线确认 %d）", market, len(out_signals),
+             sum(1 for s in out_signals if s["weekly"]))
+    log.info("[%s] 历史成功率(信号后%d日未跌破) %s（%d/%d，%s~%s）",
+             market, signals.SR_HORIZON,
+             f"{stats['sr5'] * 100:.1f}%" if sr_n else "无样本",
+             sr_win, sr_n, sr_from, sr_to)
+    return block
+
+
+def load_existing_markets() -> dict:
+    """读取既有 data.js 中的各市场数据块（用于跨次运行合并）。"""
+    if not DATA_JS.exists():
+        return {}
+    try:
+        text = DATA_JS.read_text(encoding="utf-8")
+        payload = text.split("=", 1)[1].strip().rstrip(";")
+        old = json.loads(payload)
+        return old.get("markets") or {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--market", choices=["us", "hk", "all"], default="all")
+    args = ap.parse_args()
+    markets = ["US", "HK"] if args.market == "all" else [args.market.upper()]
+
+    rpt = {"markets": load_existing_markets()}
+    updated = False
+    for m in markets:
+        try:
+            block = run_market(m)
+        except Exception as e:  # noqa: BLE001
+            log.error("[%s] 市场更新失败: %s（保留该市场旧数据）", m, e)
+            block = None
+        if block is not None:
+            rpt["markets"][m] = block
+            updated = True
+    if not updated:
+        log.error("所有市场均未更新，保留旧 data.js")
+        return 1
+
+    rpt["generated_at"] = datetime.now(timezone.utc).strftime(
+        "%Y-%m-%d %H:%M UTC")
+    DATA_JS.parent.mkdir(exist_ok=True)
+    payload = json.dumps(rpt, ensure_ascii=False, separators=(",", ":"))
+    DATA_JS.write_text(f"window.RPT_DATA={payload};\n", encoding="utf-8")
+    log.info("data.js 已写入 %.1f KB", DATA_JS.stat().st_size / 1024)
+    return 0
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO,
+                        format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    sys.exit(main())
