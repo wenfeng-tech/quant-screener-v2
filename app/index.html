@@ -414,13 +414,36 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
 .home-hero button{border:0;border-radius:9px;padding:9px 18px;font-size:14px;cursor:pointer;background:#fff;color:#0d3a52;font-weight:600}
 .home-hero button.ghost{background:rgba(255,255,255,.16);color:#fff}
 .home-hero .ht2{font-size:12px;opacity:.8;margin-top:10px}
+
+/* ===== 主页 v2（Yahoo股市式层级） ===== */
+.home-search{max-width:1180px;margin:0 auto 8px;display:flex;gap:8px}
+.home-search input{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--txt);font-size:14px;outline:none}
+.home-search input:focus{border-color:var(--blue)}
+.home-search button{border:0;border-radius:10px;padding:0 22px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.mkt-status{max-width:1180px;margin:0 auto 12px;font-size:12.5px;color:var(--sub);display:flex;gap:16px;flex-wrap:wrap}
+.mkt-status b{color:var(--txt)}
+.idx-tabs{max-width:1180px;margin:0 auto;display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.idx-tabs button{border:0;background:none;padding:8px 14px;font-size:14px;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent}
+.idx-tabs button.on{color:var(--txt);font-weight:600;border-bottom-color:var(--blue)}
+.idx-grid{max-width:1180px;margin:12px auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.idx-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}
+.idx-card .in{font-size:13.5px;font-weight:600;color:var(--txt);display:flex;justify-content:space-between}
+.idx-card .iv{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
+.idx-card .ic{font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.idx-ohlc{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:11.5px;color:var(--faint);margin-top:6px;font-variant-numeric:tabular-nums}
+.idx-ohlc b{color:var(--sub);font-weight:500}
+.home-cols{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:start}
+@media (max-width:1023px){.home-cols{grid-template-columns:1fr}}
+.news-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.news-tabs button{border:0;background:none;padding:7px 12px;font-size:13.5px;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent}
+.news-tabs button.on{color:var(--txt);font-weight:600;border-bottom-color:var(--blue)}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <button class="hbg" id="hbg" aria-label="菜单"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v2.0</small></span></div>
+  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v2.1</small></span></div>
   <nav class="nav" id="mainNav">
     <div class="nvi on" data-nav="首页">首页</div>
     <div class="nvi" data-nav="筛选">筛选</div>
@@ -913,44 +936,72 @@ function showReport(on){ showView(on?'研究':'筛选'); }
 
 
 // ===== 主页 =====
+let homeIdxTab='美股', homeNewsTab='焦点';
+function mktStatusText(){
+  const now=new Date();
+  function status(tz,openH,openM,closeH,closeM,label){
+    const parts=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'numeric',hour12:false,weekday:'short'}).formatToParts(now);
+    const get=k=>parts.find(x=>x.type===k).value;
+    const wd=get('weekday'), mins=(+get('hour')%24)*60+(+get('minute'));
+    const open=openH*60+openM, close=closeH*60+closeM;
+    if(wd==='Sat'||wd==='Sun') return `${label} <b>休市</b>`;
+    if(mins<open){const d=open-mins;return `${label} 距开盘 <b>${Math.floor(d/60)}小时${String(d%60).padStart(2,'0')}分</b>`;}
+    if(mins<close) return `${label} <b>交易中</b>`;
+    return `${label} <b>已收盘</b>`;
+  }
+  return '<span>'+status('America/New_York',9,30,16,0,'美股')+'</span><span>'+status('Asia/Hong_Kong',9,30,16,0,'港股')+'</span>'+
+    `<span>数据更新 <b>${escHtml(D.generated_at||'—')}</b></span>`;
+}
 function renderHome(){
   const el=document.getElementById('homeView');
   const rep=D.report||{}, macro=D.macro||[], news=D.news||[];
   const strat=(D.strategy||{}).markets||{};
   const pct=v=>(v>=0?'+':'')+(v*100).toFixed(2)+'%';
   const cls=v=>v>=0?'up':'dn';
+  const num=v=>v===null||v===undefined?'—':v.toLocaleString(undefined,{maximumFractionDigits:2});
   let html=`<div class="home-hero">
     <h1>QuantScreener 量化选股</h1>
     <p>RSI(14) 底背离信号 · 美股罗素1000 + 港股百亿市值 · 财务过滤剔除亏损股 · 三低修正去伪信号。QS 研究部虚拟编辑部每 8 小时自动出报告、资讯与策略评级。</p>
     <div class="hb"><button onclick="showView('筛选')">进入筛选</button>
     <button class="ghost" onclick="showView('研究')">看量化报告</button>
     <button class="ghost" onclick="showView('行情')">行情资讯</button></div>
-    <div class="ht2">数据更新 ${escHtml(D.generated_at||'—')} · 美股截止 ${(D.markets.US||{}).cutoff||'—'} · 港股截止 ${(D.markets.HK||{}).cutoff||'—'}</div>
-  </div><div class="rep-grid">`;
-  // 今日简报
-  html+=`<div class="rep-card wide">${byline({name:'林晚晴',title:'首席策略师',org:'QS 研究部'})}
-    <div class="rep-title">今日简报</div>`+
-    (rep.headline||[]).map(h=>`<div class="rep-text">${escHtml(h)}</div>`).join('')+
-    `<div class="rep-text" style="margin-top:6px"><a href="#" onclick="showView('研究');return false" style="color:var(--blue)">完整报告 ›</a></div></div>`;
-  // 市场脉搏
-  if(macro.length){
-    const pick=['标普500','纳斯达克','恒生指数','上证指数','黄金','美元/人民币'];
-    const rows=pick.map(n=>macro.find(x=>x.name===n)).filter(Boolean);
-    html+=`<div class="rep-card">${byline({name:'顾衡',title:'宏观分析师',org:'QS 宏观组'})}
-      <div class="rep-title">市场脉搏</div>`+
-      rows.map(x=>`<div class="sec-row"><span class="sn" style="width:92px">${escHtml(x.name)}</span>
-        <span class="sv" style="flex:1">${x.last.toLocaleString(undefined,{maximumFractionDigits:2})} <span class="${cls(x.chg1)}">${pct(x.chg1)}</span></span></div>`).join('')+
-      `<div class="rep-text" style="margin-top:6px"><a href="#" onclick="showView('行情');return false" style="color:var(--blue)">全部行情与资讯流 ›</a></div></div>`;
-  }
-  // 策略姿态
+    <div class="ht2">美股截止 ${(D.markets.US||{}).cutoff||'—'} · 港股截止 ${(D.markets.HK||{}).cutoff||'—'}</div>
+  </div>
+  <div class="home-search"><input id="homeQ" placeholder="搜寻美股港股代码 / 名称，如 AAPL、0700、腾讯">
+    <button id="homeQBtn">搜寻</button></div>
+  <div class="mkt-status">${mktStatusText()}</div>`;
+  const tabs=['美股','港股','亚股','欧股','商品汇率'];
+  html+='<div class="idx-tabs">'+tabs.map(t=>`<button data-tab="${t}" class="${t===homeIdxTab?'on':''}">${t}</button>`).join('')+'</div>';
+  const idxRows=macro.filter(x=>(x.tab||x.group)===homeIdxTab);
+  html+='<div class="idx-grid">'+(idxRows.length?idxRows.map(x=>`<div class="idx-card">
+      <div class="in"><span>${escHtml(x.name)}</span><span style="color:var(--faint);font-weight:400;font-size:11px">${escHtml(x.date)}</span></div>
+      <div class="iv ${cls(x.chg1)}">${num(x.last)}</div>
+      <div class="ic ${cls(x.chg1)}">${x.chg1>=0?'▲':'▼'} ${num(Math.abs(x.chg_amt??0))} (${pct(x.chg1)})</div>
+      ${sparkSVG(x.spark)}
+      <div class="idx-ohlc"><span>开盘 <b>${num(x.open)}</b></span><span>昨收 <b>${num(x.prev_close)}</b></span>
+      <span>最高 <b>${num(x.high)}</b></span><span>最低 <b>${num(x.low)}</b></span></div>
+    </div>`).join(''):'<div class="rep-text">指数数据随下一轮更新生成。</div>')+'</div>';
+  html+=`<div class="rep-grid" style="margin-bottom:12px"><div class="rep-card wide">${byline({name:'林晚晴',title:'首席策略师',org:'QS 研究部'})}
+    <div class="rep-title" style="font-size:18px">今日简报</div>`+
+    (rep.headline||[]).map(h=>`<div class="rep-text" style="font-size:14px">${escHtml(h)}</div>`).join('')+
+    `<div class="rep-text" style="margin-top:6px"><a href="#" onclick="showView('研究');return false" style="color:var(--blue)">完整量化报告 ›</a></div></div></div>`;
+  const cats=['焦点','信号','板块','国际财经'];
+  const catNews=news.filter(n=>(n.cat||'焦点')===homeNewsTab);
+  let left=`<div class="rep-card"><div class="rep-title" style="font-size:17px">今日要闻</div>
+    <div class="news-tabs">${cats.map(c=>`<button data-cat="${c}" class="${c===homeNewsTab?'on':''}">${c}</button>`).join('')}</div>`+
+    (catNews.length?catNews.map(n=>`<div style="margin-bottom:12px">
+      <div style="font-size:14.5px;font-weight:600;color:var(--txt)">${escHtml(n.title)}</div>
+      <div style="font-size:11px;color:var(--faint);margin:2px 0 4px">${escHtml(n.desk)} · ${escHtml(n.time||'')}</div>
+      <div class="rep-text">${escHtml(n.body)}</div></div>`).join('')
+      :'<div class="rep-text">本栏暂无稿件，下一轮更新自动发稿。</div>')+'</div>';
+  let right='';
   if(strat.US||strat.HK){
-    html+=`<div class="rep-card">${byline({name:'陆则明',title:'首席投资官',org:'QS 策略部'})}
+    right+=`<div class="rep-card" style="margin-bottom:12px">${byline({name:'陆则明',title:'首席投资官',org:'QS 策略部'})}
       <div class="rep-title">策略姿态</div>`+
       ['US','HK'].filter(m=>strat[m]).map(m=>`<div class="rep-mkt">${strat[m].label} · ${escHtml(strat[m].posture)} · ${strat[m].points} 分</div>
         <div class="gauge"><i style="width:${strat[m].points}%"></i></div>`).join('')+
       `<div class="rep-text"><a href="#" onclick="showView('策略');return false" style="color:var(--blue)">评级依据 ›</a></div></div>`;
   }
-  // 信号雷达
   const radar=['US','HK'].filter(m=>(rep.markets||{})[m]).map(m=>{
     const r=rep.markets[m];
     return `<div class="rep-mkt">${r.label} · RSI 抬升最强</div>`+
@@ -958,18 +1009,31 @@ function renderHome(){
         <span><span class="ht">${escHtml(x.ticker)}</span> ${escHtml(x.name||'')}</span>
         <span>抬升 ${x.lift} · 日龄 ${x.age}${x.weekly?' · 周线确认':''}</span></div>`).join('');
   }).join('');
-  if(radar) html+=`<div class="rep-card">${byline({name:'苏青',title:'个股研究员',org:'QS 研究部'})}
+  if(radar) right+=`<div class="rep-card" style="margin-bottom:12px">${byline({name:'苏青',title:'个股研究员',org:'QS 研究部'})}
     <div class="rep-title">信号雷达</div>${radar}</div>`;
-  // 编辑部精选
-  if(news.length){
-    html+=`<div class="rep-card"><div class="rep-title">编辑部精选</div>`+
-      news.slice(0,4).map(n=>`<div style="margin-bottom:9px"><div class="nt" style="font-size:13.5px;font-weight:600;color:var(--txt)">${escHtml(n.title)}</div>
-        <div class="nd" style="font-size:11px;color:var(--faint)">${escHtml(n.desk)}</div>
-        <div class="rep-text" style="font-size:12.5px">${escHtml(n.body)}</div></div>`).join('')+
-      `<div class="rep-text"><a href="#" onclick="showView('行情');return false" style="color:var(--blue)">资讯流 ›</a></div></div>`;
-  }
-  html+=`</div><div class="rep-foot">署名编辑与机构为虚拟角色，内容由管道数据自动生成，每 8 小时刷新，不构成投资建议。</div>`;
+  const watch=watchRows();
+  right+=`<div class="rep-card"><div class="rep-title">自选速览</div>`+
+    (watch.length?watch.slice(0,6).map(r=>`<div class="hl-row" data-mkt="${r.market}" data-t="${escHtml(r.ticker)}">
+      <span><span class="ht">${escHtml(r.ticker)}</span> ${escHtml(r.name||'')}</span>
+      <span>${r.age===null||r.age===undefined?'无信号':`日龄 ${r.age}${r.weekly?' · 周线':''}${r.failed?' · 已跌破':''}`}</span></div>`).join('')+
+      `<div class="rep-text" style="margin-top:6px"><a href="#" onclick="showView('我的');return false" style="color:var(--blue)">自选报告 ›</a></div>`
+      :'<div class="rep-text">自选还是空的，筛选页点 ☆ 加入。</div>')+'</div>';
+  html+=`<div class="home-cols"><div>${left}</div><div>${right}</div></div>`;
+  html+=`<div class="rep-foot">署名编辑与机构为虚拟角色，内容由管道数据自动生成，每 8 小时刷新，不构成投资建议。</div>`;
   el.innerHTML=html;
+  el.querySelectorAll('.idx-tabs button').forEach(b=>b.onclick=()=>{homeIdxTab=b.dataset.tab;renderHome();});
+  el.querySelectorAll('.news-tabs button').forEach(b=>b.onclick=()=>{homeNewsTab=b.dataset.cat;renderHome();});
+  const doSearch=()=>{
+    const q=document.getElementById('homeQ').value.trim().toUpperCase();
+    if(!q) return;
+    for(const m of ['US','HK']){
+      const sig=((D.markets[m]||{}).signals||[]).find(x=>x.ticker.toUpperCase()===q||x.ticker.toUpperCase()===q+'.HK'||(x.name||'').toUpperCase().includes(q));
+      if(sig){ showView('筛选'); setMarket(m); curAge=sig.age; buildCards(); render(); showChart(sig.ticker); return; }
+    }
+    toast('当前信号池里没有 '+q+'（只搜有信号的股票）');
+  };
+  document.getElementById('homeQBtn').onclick=doSearch;
+  document.getElementById('homeQ').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
   el.querySelectorAll('.hl-row').forEach(row=>{
     row.onclick=()=>{
       showView('筛选');

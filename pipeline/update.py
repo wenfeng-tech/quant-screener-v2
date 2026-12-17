@@ -397,39 +397,54 @@ def build_report(markets: dict) -> dict:
     return rep
 
 
+# (分组, 页签, 代码, 名称)：页签供主页指数卡切换（美股/港股/亚股/欧股/商品汇率）
 MACRO_TICKERS = [
-    ("股指", "^GSPC", "标普500"), ("股指", "^IXIC", "纳斯达克"),
-    ("股指", "^DJI", "道琼斯"), ("股指", "^HSI", "恒生指数"),
-    ("股指", "000001.SS", "上证指数"), ("股指", "^N225", "日经225"),
-    ("商品", "GC=F", "黄金"), ("商品", "CL=F", "WTI原油"),
-    ("商品", "SI=F", "白银"), ("商品", "HG=F", "铜"),
-    ("汇率", "DX-Y.NYB", "美元指数"), ("汇率", "CNY=X", "美元/人民币"),
-    ("汇率", "JPY=X", "美元/日元"), ("汇率", "EURUSD=X", "欧元/美元"),
-    ("债券", "^TNX", "美债10年收益率"), ("债券", "^TYX", "美债30年收益率"),
-    ("加密", "BTC-USD", "比特币"), ("加密", "ETH-USD", "以太坊"),
+    ("股指", "美股", "^GSPC", "标普500"), ("股指", "美股", "^IXIC", "纳斯达克"),
+    ("股指", "美股", "^DJI", "道琼斯"),
+    ("股指", "港股", "^HSI", "恒生指数"), ("股指", "港股", "^HSCE", "恒生国企"),
+    ("股指", "亚股", "000001.SS", "上证指数"), ("股指", "亚股", "^N225", "日经225"),
+    ("股指", "亚股", "^HSI", "恒生指数"),
+    ("股指", "欧股", "^FTSE", "英国FTSE"), ("股指", "欧股", "^GDAXI", "德国DAX"),
+    ("股指", "欧股", "^FCHI", "法国CAC"),
+    ("商品", "商品汇率", "GC=F", "黄金"), ("商品", "商品汇率", "CL=F", "WTI原油"),
+    ("商品", "商品汇率", "SI=F", "白银"), ("商品", "商品汇率", "HG=F", "铜"),
+    ("汇率", "商品汇率", "DX-Y.NYB", "美元指数"),
+    ("汇率", "商品汇率", "CNY=X", "美元/人民币"),
+    ("汇率", "商品汇率", "JPY=X", "美元/日元"),
+    ("汇率", "商品汇率", "EURUSD=X", "欧元/美元"),
+    ("债券", "商品汇率", "^TNX", "美债10年收益率"),
+    ("债券", "商品汇率", "^TYX", "美债30年收益率"),
+    ("加密", "商品汇率", "BTC-USD", "比特币"),
+    ("加密", "商品汇率", "ETH-USD", "以太坊"),
 ]
 
 
 def fetch_macro() -> list[dict]:
     """行情页宏观仪表盘（TradingEconomics 式）：股指/商品/汇率/债券/加密。"""
-    tickers = [t for _, t, _ in MACRO_TICKERS]
+    tickers = list(dict.fromkeys(t for _, _, t, _ in MACRO_TICKERS))
     try:
         data, _failed = quotes.yf_download(tickers, period="3mo", min_rows=10)
     except Exception as e:  # noqa: BLE001
         log.warning("宏观行情抓取失败: %s", e)
         return []
     out = []
-    for group, t, name in MACRO_TICKERS:
+    for group, tab, t, name in MACRO_TICKERS:
         df = data.get(t)
         if df is None or len(df) < 6:
             continue
         closes = df["close"].dropna()
         last = float(closes.iloc[-1])
+        day = df.iloc[-1]
         out.append({
-            "group": group, "ticker": t, "name": name,
+            "group": group, "tab": tab, "ticker": t, "name": name,
             "last": round(last, 4),
             "chg1": round(last / float(closes.iloc[-2]) - 1, 4),
+            "chg_amt": round(last - float(closes.iloc[-2]), 4),
             "chg5": round(last / float(closes.iloc[-6]) - 1, 4),
+            "open": round(float(day["open"]), 4),
+            "high": round(float(day["high"]), 4),
+            "low": round(float(day["low"]), 4),
+            "prev_close": round(float(closes.iloc[-2]), 4),
             "spark": [round(float(v), 4) for v in closes.iloc[-30:]],
             "date": closes.index[-1].strftime("%Y-%m-%d"),
         })
@@ -473,19 +488,21 @@ def build_news(report: dict, macro: list[dict], generated_at: str) -> list[dict]
     items = []
     for line in report.get("headline") or []:
         items.append({"desk": "QS 研究部 · 林晚晴", "title": "信号简报",
-                      "body": line})
+                      "cat": "焦点", "body": line})
     for m, r in (report.get("markets") or {}).items():
         if r.get("sectors"):
             top = r["sectors"][0]
             items.append({
-                "desk": "QS 研究部 · 陈默", "title": f"{r['label']}板块观察",
+                "desk": "QS 研究部 · 陈默", "cat": "板块",
+                "title": f"{r['label']}板块观察",
                 "body": f"{top['sector']}信号 {top['n']} 只居首，"
                         f"占全部 {top['share']:.0%}，平均 RSI 抬升 "
                         f"{top['avg_lift']} 点。"})
         if r.get("top_lift"):
             t0 = r["top_lift"][0]
             items.append({
-                "desk": "QS 研究部 · 苏青", "title": f"{r['label']}个股雷达",
+                "desk": "QS 研究部 · 苏青", "cat": "信号",
+                "title": f"{r['label']}个股雷达",
                 "body": f"{t0['ticker']}（{t0['name']}）RSI 抬升 "
                         f"{t0['lift']} 点为本轮最强，日龄 {t0['age']} 天"
                         f"{'，周线同步确认' if t0['weekly'] else ''}。"})
@@ -493,7 +510,8 @@ def build_news(report: dict, macro: list[dict], generated_at: str) -> list[dict]
                     key=lambda x: -abs(x["chg1"]))[:4]
     for x in movers:
         items.append({
-            "desk": "QS 宏观组 · 顾衡", "title": f"{x['name']}异动",
+            "desk": "QS 宏观组 · 顾衡", "cat": "国际财经",
+            "title": f"{x['name']}异动",
             "body": f"{x['name']}最新 {x['last']}，单日 "
                     f"{x['chg1']:+.2%}，五日 {x['chg5']:+.2%}（{x['date']}）。"})
     for it in items:
