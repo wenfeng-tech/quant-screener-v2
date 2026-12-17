@@ -119,7 +119,8 @@ def em_download(market: str, tickers: list[str],
 
 # ---------------------------------------------------------------- yfinance
 
-def yf_download(tickers: list[str]) -> tuple[dict, list[str]]:
+def yf_download(tickers: list[str], period: str = "4y",
+                min_rows: int | None = None) -> tuple[dict, list[str]]:
     import yfinance as yf
 
     ok: dict[str, pd.DataFrame] = {}
@@ -129,7 +130,7 @@ def yf_download(tickers: list[str]) -> tuple[dict, list[str]]:
         df = None
         for attempt in range(3):
             try:
-                df = yf.download(" ".join(batch), period="4y", interval="1d",
+                df = yf.download(" ".join(batch), period=period, interval="1d",
                                  auto_adjust=True, group_by="ticker",
                                  threads=True, progress=False)
                 if df is not None and len(df):
@@ -156,7 +157,7 @@ def yf_download(tickers: list[str]) -> tuple[dict, list[str]]:
                     failed.append(t)
                     continue
                 sub = sub[need].dropna()
-                if len(sub) < MIN_ROWS:
+                if len(sub) < (min_rows if min_rows is not None else MIN_ROWS):
                     failed.append(t)
                     continue
                 sub.index = pd.to_datetime(sub.index).tz_localize(None)

@@ -389,13 +389,28 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
 .hl-row:hover{background:var(--panel2)}
 .hl-row .ht{color:var(--txt);font-weight:600}
 .rep-foot{max-width:1180px;margin:12px auto 4px;font-size:11px;color:var(--faint);line-height:1.6}
+
+/* ===== 行情/策略/我的 ===== */
+.macro-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.macro-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.macro-card .mg{font-size:11px;color:var(--faint)}
+.macro-card .mn{font-size:14px;font-weight:600;color:var(--txt);margin:2px 0}
+.macro-card .mv{font-size:19px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums}
+.macro-card .mc{font-size:12px;font-variant-numeric:tabular-nums}
+.up{color:#e5484d}.dn{color:#2f9e8f}
+.news-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.news-item .nt{font-size:14.5px;font-weight:600;color:var(--txt)}
+.news-item .nd{font-size:11px;color:var(--faint);margin:2px 0 5px}
+.posture{font-size:26px;font-weight:700;color:var(--txt)}
+.gauge{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:8px 0}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,#2f9e8f,#e8b93e,#e5484d)}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <button class="hbg" id="hbg" aria-label="菜单"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v1.8</small></span></div>
+  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v1.9</small></span></div>
   <nav class="nav" id="mainNav">
     <div class="nvi on" data-nav="筛选">筛选</div>
     <div class="nvi" data-nav="行情">行情</div>
@@ -530,6 +545,9 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
 </div>
 
 <section class="report" id="reportView" style="display:none"></section>
+<section class="report" id="marketView" style="display:none"></section>
+<section class="report" id="strategyView" style="display:none"></section>
+<section class="report" id="myView" style="display:none"></section>
 
 <div class="toast" id="toast"></div>
 
@@ -877,25 +895,101 @@ function renderReport(){
     };
   });
 }
-function showReport(on){
-  document.getElementById('reportView').style.display = on?'':'none';
-  document.querySelector('.body').style.display = on?'none':'';
-  document.querySelectorAll('.nvi').forEach(n=>
-    n.classList.toggle('on', n.dataset.nav===(on?'研究':'筛选')));
-  document.getElementById('mnav').classList.remove('open');
-  if(on) renderReport();
+function showReport(on){ showView(on?'研究':'筛选'); }
+
+
+// ===== 行情 / 策略 / 我的 =====
+function sparkSVG(vals){
+  if(!vals || vals.length<2) return '';
+  const w=180,h=36,mn=Math.min(...vals),mx=Math.max(...vals),rg=(mx-mn)||1;
+  const pts=vals.map((v,i)=>`${(i/(vals.length-1)*w).toFixed(1)},${(h-3-(v-mn)/rg*(h-6)).toFixed(1)}`).join(' ');
+  const col=vals[vals.length-1]>=vals[0]?'#e5484d':'#2f9e8f';
+  return `<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.6"/></svg>`;
+}
+function renderMarket(){
+  const el=document.getElementById('marketView');
+  const macro=D.macro||[], news=D.news||[];
+  const pct=v=>(v>=0?'+':'')+(v*100).toFixed(2)+'%';
+  const cls=v=>v>=0?'up':'dn';
+  let html=`<div class="rep-head"><h1>行情</h1><div class="rt">QS 宏观组 · 顾衡 · 股指 / 商品 / 汇率 / 债券 / 加密 · 随数据每 8 小时刷新</div></div>`;
+  if(macro.length){
+    html+='<div class="macro-grid">'+macro.map(x=>`<div class="macro-card">
+      <div class="mg">${escHtml(x.group)} · ${escHtml(x.date)}</div>
+      <div class="mn">${escHtml(x.name)}</div>
+      <div class="mv">${x.last.toLocaleString(undefined,{maximumFractionDigits:2})}</div>
+      <div class="mc"><span class="${cls(x.chg1)}">日 ${pct(x.chg1)}</span> · <span class="${cls(x.chg5)}">五日 ${pct(x.chg5)}</span></div>
+      ${sparkSVG(x.spark)}</div>`).join('')+'</div>';
+  } else html+='<div class="rep-head"><div class="rt">宏观行情随下一轮数据更新生成。</div></div>';
+  if(news.length){
+    html+=`<div class="rep-head" style="margin-top:18px"><h1 style="font-size:17px">资讯流</h1>
+      <div class="rt">虚拟编辑部自动发稿 · ${escHtml(news[0].time||'')}</div></div>
+      <div style="max-width:1180px;margin:0 auto">`+
+      news.map(n=>`<div class="news-item"><div class="nt">${escHtml(n.title)}</div>
+        <div class="nd">${escHtml(n.desk)} · ${escHtml(n.time||'')}</div>
+        <div class="rep-text">${escHtml(n.body)}</div></div>`).join('')+'</div>';
+  }
+  el.innerHTML=html;
+}
+function renderStrategy(){
+  const el=document.getElementById('strategyView');
+  const st=D.strategy;
+  if(!st || !st.markets){ el.innerHTML='<div class="rep-head"><h1>策略</h1><div class="rt">策略评级随下一轮数据更新生成。</div></div>'; return; }
+  let html=`<div class="rep-head"><h1>策略</h1><div class="rt">信号广度与评分驱动的姿态评级 · 规则透明可复算</div></div><div class="rep-grid">`;
+  for(const m of ['US','HK']){
+    const r=st.markets[m]; if(!r) continue;
+    html+=`<div class="rep-card">${byline(st.author)}
+      <div class="rep-title">${r.label}姿态评级</div>
+      <div class="posture">${escHtml(r.posture)} <span style="font-size:15px;color:var(--faint)">${r.points} 分</span></div>
+      <div class="gauge"><i style="width:${r.points}%"></i></div>
+      <div class="rep-text">${escHtml(r.commentary)}</div></div>`;
+  }
+  html+=`</div><div class="rep-foot">姿态分 = 信号广度（35）+ 周线确认占比（25）+ 历史加权评分（25）+ 未跌破占比（15）。虚拟 CIO 评级，不构成投资建议。</div>`;
+  el.innerHTML=html;
+}
+function renderMy(){
+  const el=document.getElementById('myView');
+  const rows=watchRows();
+  let html=`<div class="rep-head"><h1>我的自选报告</h1><div class="rt">QS 研究部 · 苏青 · 按您的自选股自动生成</div></div><div class="rep-grid">`;
+  if(!rows.length){
+    html+='<div class="rep-card wide"><div class="rep-text">自选还是空的。在筛选页点股票行前的 ☆ 加入自选，这里会自动生成您的自选报告。</div></div>';
+  } else {
+    const withSig=rows.filter(r=>r.age!==null && r.age!==undefined);
+    const wk=withSig.filter(r=>r.weekly).length;
+    const failed=withSig.filter(r=>r.failed).length;
+    const win1=withSig.filter(r=>r.win1).length;
+    html+=`<div class="rep-card wide">${byline({name:'苏青',title:'个股研究员',org:'QS 研究部'})}
+      <div class="rep-title">自选总览</div>
+      <div class="rep-text">自选 ${rows.length} 只，其中 ${withSig.length} 只当前有底背离信号，周线确认 ${wk} 只，已跌破信号低 ${failed} 只，五日内已涨过买入点 1% 的 ${win1} 只。</div></div>`;
+    html+='<div class="rep-card wide"><div class="rep-title">自选信号明细</div>'+
+      rows.map(r=>`<div class="hl-row" data-mkt="${r.market}" data-t="${escHtml(r.ticker)}">
+        <span><span class="ht">${escHtml(r.ticker)}</span> ${escHtml(r.name||'')} · ${r.market==='HK'?'港股':'美股'}</span>
+        <span>${r.age===null||r.age===undefined?'当前无信号':`日龄 ${r.age} · 抬升 ${r.lift}${r.weekly?' · 周线确认':''}${r.failed?' · 已跌破':''}${r.win1?' · 已涨超1%':''}`}</span></div>`).join('')+'</div>';
+  }
+  html+='</div>';
+  el.innerHTML=html;
+  el.querySelectorAll('.hl-row').forEach(row=>{
+    row.onclick=()=>{
+      showView('筛选');
+      setMarket(row.dataset.mkt);
+      const sig=(M().signals||[]).find(x=>x.ticker===row.dataset.t);
+      if(sig){ curAge=sig.age; buildCards(); render(); showChart(row.dataset.t); }
+    };
+  });
 }
 document.querySelectorAll('.nvi').forEach(n=>{
-  n.addEventListener('click',()=>{
-    if(n.dataset.nav==='研究') showReport(true);
-    else if(n.dataset.nav==='筛选') showReport(false);
-    else {
-      document.querySelectorAll('.nvi').forEach(x=>
-        x.classList.toggle('on', x.dataset.nav===n.dataset.nav));
-      document.getElementById('mnav').classList.remove('open');
-    }
-  });
+  n.addEventListener('click',()=>showView(n.dataset.nav));
 });
+function showView(name){
+  const map={'研究':'reportView','行情':'marketView','策略':'strategyView','我的':'myView'};
+  for(const k in map) document.getElementById(map[k]).style.display = k===name?'':'none';
+  document.querySelector('.body').style.display = name==='筛选'?'':'none';
+  document.querySelectorAll('.nvi').forEach(n=>n.classList.toggle('on',n.dataset.nav===name));
+  document.getElementById('mnav').classList.remove('open');
+  if(name==='研究') renderReport();
+  if(name==='行情') renderMarket();
+  if(name==='策略') renderStrategy();
+  if(name==='我的') renderMy();
+}
 
 // ===== five-day buckets: vertical rows + success rate (as of today) =====
 /* 每桶「成功率」口径（2026-12-17 总裁定）：信号后 5 个交易日内

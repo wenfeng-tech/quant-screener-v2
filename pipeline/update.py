@@ -397,6 +397,110 @@ def build_report(markets: dict) -> dict:
     return rep
 
 
+MACRO_TICKERS = [
+    ("股指", "^GSPC", "标普500"), ("股指", "^IXIC", "纳斯达克"),
+    ("股指", "^DJI", "道琼斯"), ("股指", "^HSI", "恒生指数"),
+    ("股指", "000001.SS", "上证指数"), ("股指", "^N225", "日经225"),
+    ("商品", "GC=F", "黄金"), ("商品", "CL=F", "WTI原油"),
+    ("商品", "SI=F", "白银"), ("商品", "HG=F", "铜"),
+    ("汇率", "DX-Y.NYB", "美元指数"), ("汇率", "CNY=X", "美元/人民币"),
+    ("汇率", "JPY=X", "美元/日元"), ("汇率", "EURUSD=X", "欧元/美元"),
+    ("债券", "^TNX", "美债10年收益率"), ("债券", "^TYX", "美债30年收益率"),
+    ("加密", "BTC-USD", "比特币"), ("加密", "ETH-USD", "以太坊"),
+]
+
+
+def fetch_macro() -> list[dict]:
+    """行情页宏观仪表盘（TradingEconomics 式）：股指/商品/汇率/债券/加密。"""
+    tickers = [t for _, t, _ in MACRO_TICKERS]
+    try:
+        data, _failed = quotes.yf_download(tickers, period="3mo", min_rows=10)
+    except Exception as e:  # noqa: BLE001
+        log.warning("宏观行情抓取失败: %s", e)
+        return []
+    out = []
+    for group, t, name in MACRO_TICKERS:
+        df = data.get(t)
+        if df is None or len(df) < 6:
+            continue
+        closes = df["close"].dropna()
+        last = float(closes.iloc[-1])
+        out.append({
+            "group": group, "ticker": t, "name": name,
+            "last": round(last, 4),
+            "chg1": round(last / float(closes.iloc[-2]) - 1, 4),
+            "chg5": round(last / float(closes.iloc[-6]) - 1, 4),
+            "spark": [round(float(v), 4) for v in closes.iloc[-30:]],
+            "date": closes.index[-1].strftime("%Y-%m-%d"),
+        })
+    return out
+
+
+def build_strategy(markets: dict, report: dict) -> dict:
+    """策略页：虚拟 CIO 按信号广度/周线占比/评分给出姿态评级。"""
+    out = {"author": {"name": "陆则明", "title": "首席投资官",
+                      "org": "QS 策略部"}, "markets": {}}
+    for m, label in (("US", "美股"), ("HK", "港股")):
+        blk = markets.get(m)
+        r = (report.get("markets") or {}).get(m)
+        if not blk or not r:
+            continue
+        breadth = r["signals"] / max(blk.get("scanned") or 1, 1)
+        score = (r["stats"].get("sr_score") or 0) * 100
+        # 姿态分：广度高=超跌信号多（逆向加分），周线占比与评分加分，
+        # 已跌破占比扣分。0-100，纯规则透明可复算。
+        pts = (min(breadth / 0.25, 1) * 35 + r["weekly_share"] * 25
+               + min(score / 4.5, 1) * 25 + (1 - r["failed_share"]) * 15)
+        posture = ("积极" if pts >= 65 else "中性偏积极" if pts >= 55
+                   else "中性" if pts >= 45 else "谨慎")
+        out["markets"][m] = {
+            "label": label, "points": round(pts, 1), "posture": posture,
+            "breadth": round(breadth, 4),
+            "commentary": (
+                f"{label}信号广度 {breadth:.0%}（{r['signals']} 只 / "
+                f"扫描 {blk.get('scanned')} 只），周线确认占比 "
+                f"{r['weekly_share']:.0%}，历史加权评分 {score:.2f}%，"
+                f"已跌破占比 {r['failed_share']:.0%}。综合姿态分 "
+                f"{pts:.0f}，评级「{posture}」。广度高说明超跌面广，"
+                f"逆向机会多，但也要等五日成功率确认反弹成色，"
+                f"分批比一把梭更稳妥。"),
+        }
+    return out
+
+
+def build_news(report: dict, macro: list[dict], generated_at: str) -> list[dict]:
+    """资讯流：虚拟编辑部按本轮数据事件自动发稿。"""
+    items = []
+    for line in report.get("headline") or []:
+        items.append({"desk": "QS 研究部 · 林晚晴", "title": "信号简报",
+                      "body": line})
+    for m, r in (report.get("markets") or {}).items():
+        if r.get("sectors"):
+            top = r["sectors"][0]
+            items.append({
+                "desk": "QS 研究部 · 陈默", "title": f"{r['label']}板块观察",
+                "body": f"{top['sector']}信号 {top['n']} 只居首，"
+                        f"占全部 {top['share']:.0%}，平均 RSI 抬升 "
+                        f"{top['avg_lift']} 点。"})
+        if r.get("top_lift"):
+            t0 = r["top_lift"][0]
+            items.append({
+                "desk": "QS 研究部 · 苏青", "title": f"{r['label']}个股雷达",
+                "body": f"{t0['ticker']}（{t0['name']}）RSI 抬升 "
+                        f"{t0['lift']} 点为本轮最强，日龄 {t0['age']} 天"
+                        f"{'，周线同步确认' if t0['weekly'] else ''}。"})
+    movers = sorted((x for x in macro if abs(x["chg1"]) >= 0.01),
+                    key=lambda x: -abs(x["chg1"]))[:4]
+    for x in movers:
+        items.append({
+            "desk": "QS 宏观组 · 顾衡", "title": f"{x['name']}异动",
+            "body": f"{x['name']}最新 {x['last']}，单日 "
+                    f"{x['chg1']:+.2%}，五日 {x['chg5']:+.2%}（{x['date']}）。"})
+    for it in items:
+        it["time"] = generated_at
+    return items
+
+
 def load_existing_markets() -> dict:
     """读取既有 data.js 中的各市场数据块（用于跨次运行合并）。"""
     if not DATA_JS.exists():
@@ -435,6 +539,10 @@ def main() -> int:
         "%Y-%m-%d %H:%M UTC")
     rpt["report"] = build_report(rpt["markets"])
     rpt["report"]["generated_at"] = rpt["generated_at"]
+    rpt["macro"] = fetch_macro()
+    rpt["strategy"] = build_strategy(rpt["markets"], rpt["report"])
+    rpt["news"] = build_news(rpt["report"], rpt["macro"],
+                             rpt["generated_at"])
     DATA_JS.parent.mkdir(exist_ok=True)
     payload = json.dumps(rpt, ensure_ascii=False, separators=(",", ":"))
     DATA_JS.write_text(f"window.RPT_DATA={payload};\n", encoding="utf-8")
