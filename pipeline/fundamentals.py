@@ -270,7 +270,7 @@ def get_fundamentals(market: str, tickers: list[str]) -> dict[str, dict]:
     todo = [t for t in tickers if t not in book] if fresh else list(tickers)
     # 板块回填：旧缓存无 sector 时只补 info 一项，不重抓财务全套
     sector_todo = [t for t in tickers
-                   if t in book and "sector" not in book[t]] if fresh else []
+                   if t in book and not book[t].get("sector")] if fresh else []
     if sector_todo:
         log.info("[%s] 板块回填 %d 只…", market, len(sector_todo))
         threads = YF_THREADS if market == "US" else 4
