@@ -360,13 +360,42 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
   .stat:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
   .stat:nth-last-child(-n+2){border-bottom:none}
 }
+
+/* ===== 研究页：自动量化报告（虚拟编辑署名） ===== */
+.brief-card{margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:11.5px;line-height:1.55;color:var(--sub)}
+.brief-card:hover{border-color:var(--blue)}
+.brief-card .bh{font-weight:600;color:var(--txt);font-size:12px;margin-bottom:2px}
+.report{padding:14px;overflow-y:auto;height:calc(100vh - 56px);box-sizing:border-box}
+.rep-head{max-width:1180px;margin:0 auto 12px}
+.rep-head h1{font-size:20px;margin:0 0 4px;color:var(--txt)}
+.rep-head .rt{font-size:12px;color:var(--faint)}
+.rep-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:1023px){.rep-grid{grid-template-columns:1fr}.report{height:auto}}
+.rep-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.rep-card.wide{grid-column:1/-1}
+.rep-byline{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.rep-ava{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex:none}
+.rep-byline .bn{font-size:13.5px;font-weight:600;color:var(--txt)}
+.rep-byline .bt{font-size:11px;color:var(--faint)}
+.rep-title{font-size:15px;font-weight:600;color:var(--txt);margin:2px 0 6px}
+.rep-text{font-size:13px;line-height:1.7;color:var(--sub)}
+.rep-mkt{font-size:12px;font-weight:600;color:var(--blue);margin:10px 0 4px}
+.sec-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);margin:3px 0}
+.sec-row .sn{width:76px;flex:none;color:var(--txt)}
+.sec-row .bar{flex:1;height:9px;background:var(--panel2);border-radius:5px;overflow:hidden}
+.sec-row .bar i{display:block;height:100%;background:var(--accent,#2f9e8f);border-radius:5px}
+.sec-row .sv{width:118px;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.hl-row{display:flex;justify-content:space-between;gap:8px;padding:5px 6px;border-radius:7px;cursor:pointer;font-size:12.5px;color:var(--sub)}
+.hl-row:hover{background:var(--panel2)}
+.hl-row .ht{color:var(--txt);font-weight:600}
+.rep-foot{max-width:1180px;margin:12px auto 4px;font-size:11px;color:var(--faint);line-height:1.6}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <button class="hbg" id="hbg" aria-label="菜单"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v1.7</small></span></div>
+  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v1.8</small></span></div>
   <nav class="nav" id="mainNav">
     <div class="nvi on" data-nav="筛选">筛选</div>
     <div class="nvi" data-nav="行情">行情</div>
@@ -409,6 +438,7 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
       <div class="ages" id="cards"></div>
       <div class="sr5" id="sr5" style="display:none"></div>
       <div class="fund-excl" id="fundExcl" style="display:none"></div>
+      <div class="brief-card" id="briefCard" style="display:none"></div>
     </div>
 
     <div class="side-sec watch-info" id="watchInfo" style="display:none">
@@ -498,6 +528,8 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
   <span>启用筛选条件 <b id="nFilter">0</b> 项</span>
   <span class="r">数据时间 <b id="stDate"></b> · 本页面仅为量化技术形态筛选结果，不构成投资建议</span>
 </div>
+
+<section class="report" id="reportView" style="display:none"></section>
 
 <div class="toast" id="toast"></div>
 
@@ -779,6 +811,92 @@ document.querySelectorAll('#mktSwitch button').forEach(b=>b.onclick = ()=>{
   else setMarket(b.dataset.m);
 });
 
+
+// ===== 研究页：自动量化报告 =====
+function escHtml(x){return String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function byline(a){
+  if(!a) return '';
+  return `<div class="rep-byline"><div class="rep-ava">${escHtml(a.name.slice(0,1))}</div>
+    <div><div class="bn">${escHtml(a.name)}</div>
+    <div class="bt">${escHtml(a.org)} · ${escHtml(a.title)}</div></div></div>`;
+}
+function renderReport(){
+  const rep = D.report;
+  const brief = document.getElementById('briefCard');
+  if(rep && rep.headline && rep.headline.length){
+    brief.style.display='';
+    brief.innerHTML = `<div class="bh">今日简报 · QS 研究部</div>${escHtml(rep.headline.join(''))}<div style="color:var(--blue);margin-top:3px">查看完整报告 ›</div>`;
+    brief.onclick = ()=>showReport(true);
+  } else brief.style.display='none';
+  const el = document.getElementById('reportView');
+  if(!rep || !rep.markets){ el.innerHTML='<div class="rep-head"><h1>量化报告</h1><div class="rt">报告随下一轮数据更新自动生成。</div></div>'; return; }
+  const pct = v => v===null||v===undefined?'—':(v*100).toFixed(1)+'%';
+  const pct2 = v => v===null||v===undefined?'—':(v*100).toFixed(2)+'%';
+  const mkts = ['US','HK'].filter(m=>rep.markets[m]);
+  const card = (key,title,body,wide)=>`<div class="rep-card${wide?' wide':''}">${byline(rep.authors&&rep.authors[key])}<div class="rep-title">${title}</div>${body}</div>`;
+  const perMkt = fn => mkts.map(m=>`<div class="rep-mkt">${rep.markets[m].label} · 截止 ${rep.markets[m].cutoff||'—'}</div>${fn(rep.markets[m],m)}`).join('');
+  let html = `<div class="rep-head"><h1>量化报告</h1>
+    <div class="rt">QS 研究部自动生成 · ${escHtml(rep.generated_at||'')} · 每 8 小时随数据更新刷新 · 分市场 / 板块 / 类型 / 个股</div></div>
+    <div class="rep-grid">`;
+  html += card('overview','市场总览', perMkt(r=>
+    `<div class="rep-text">${escHtml((r.commentary||{}).overview||'')}</div>
+     <div class="rep-text">信号 ${r.signals} 只 · 今日新增 ${r.age0} · 周线确认 ${r.weekly}（${pct(r.weekly_share)}）· 已跌破占比 ${pct(r.failed_share)} · 五日内涨超1%率 ${pct(r.win1_rate)} · 历史胜率 ${pct(r.stats.sr_rate)} · 加权评分 <b>${pct2(r.stats.sr_score)}</b></div>`), true);
+  html += card('sectors','板块分布：信号集中在哪里', perMkt(r=>
+    `<div class="rep-text">${escHtml((r.commentary||{}).sectors||'')}</div>` +
+    (r.sectors||[]).map(x=>`<div class="sec-row"><span class="sn">${escHtml(x.sector)}</span><span class="bar"><i style="width:${Math.round(x.share*100)}%"></i></span><span class="sv">${x.n} 只 · ${pct(x.share)} · 抬升 ${x.avg_lift}</span></div>`).join('')));
+  html += card('types','信号类型：哪种信号质量更高', perMkt(r=>{
+    const sub=r.stats.sr_sub||{};
+    const row=(lab,v)=>v?`<div class="sec-row"><span class="sn" style="width:118px">${lab}</span><span class="sv" style="flex:1">评分 <b>${pct2(v.score)}</b> · 胜率 ${pct(v.rate)} · ${v.n} 个</span></div>`:'';
+    return `<div class="rep-text">${escHtml((r.commentary||{}).types||'')}</div>` +
+      row('周线确认',sub.weekly)+row('未确认',sub.nowk)+
+      row('RSI抬升 <5',sub.lift_lo)+row('RSI抬升 5–10',sub.lift_mid)+row('RSI抬升 ≥10',sub.lift_hi);
+  }));
+  html += card('months','评分走势：信号还灵不灵', perMkt(r=>{
+    const ms=r.stats.sr_months||[];
+    if(ms.length<2) return '<div class="rep-text">暂无足够事件月。</div>';
+    const mx=Math.max(...ms.map(x=>x.score),0.0001);
+    return `<div class="rep-text">${escHtml((r.commentary||{}).months||'')}</div>
+      <span class="sr-months" style="height:52px">${ms.map(x=>`<i style="height:${Math.max(6,Math.round(x.score/mx*100))}%" title="${x.m} 评分 ${pct2(x.score)} · ${x.n} 个事件"></i>`).join('')}</span>
+      <div class="rep-text" style="font-size:11px">${ms[0].m} ~ ${ms[ms.length-1].m}（事件须满60日观察窗，最新月滞后）</div>`;
+  }));
+  html += card('highlights','个股亮点', perMkt((r,m)=>{
+    const hl=(rows,val)=>rows.map(x=>`<div class="hl-row" data-mkt="${m}" data-t="${escHtml(x.ticker)}"><span><span class="ht">${escHtml(x.ticker)}</span> ${escHtml(x.name||'')}</span><span>${val(x)}</span></div>`).join('');
+    return `<div class="rep-text">${escHtml((r.commentary||{}).highlights||'')}</div>
+      <div class="rep-mkt">RSI 抬升最强</div>${hl(r.top_lift||[],x=>`抬升 ${x.lift} · 日龄 ${x.age}${x.weekly?' · 周线确认':''}`)}
+      <div class="rep-mkt">信号后五日最大涨幅</div>${hl(r.top_gmax5||[],x=>`+${x.gmax5}% · 日龄 ${x.age}`)}
+      <div class="rep-mkt">估值最低（PE-TTM）</div>${hl(r.low_pe||[],x=>`PE ${x.pe_ttm.toFixed(1)} · 日龄 ${x.age}`)}`;
+  }), true);
+  html += `</div><div class="rep-foot">署名编辑与机构为虚拟角色，报告内容由管道数据自动生成，每 8 小时刷新。历史评分是当前股票池回测，含幸存者偏差；最大涨幅为事后高点，不构成投资建议。</div>`;
+  el.innerHTML = html;
+  el.querySelectorAll('.hl-row').forEach(row=>{
+    row.onclick=()=>{
+      showReport(false);
+      setMarket(row.dataset.mkt);
+      const sig=(M().signals||[]).find(x=>x.ticker===row.dataset.t);
+      if(sig){ curAge=sig.age; buildCards(); render(); showChart(row.dataset.t); }
+    };
+  });
+}
+function showReport(on){
+  document.getElementById('reportView').style.display = on?'':'none';
+  document.querySelector('.body').style.display = on?'none':'';
+  document.querySelectorAll('.nvi').forEach(n=>
+    n.classList.toggle('on', n.dataset.nav===(on?'研究':'筛选')));
+  document.getElementById('mnav').classList.remove('open');
+  if(on) renderReport();
+}
+document.querySelectorAll('.nvi').forEach(n=>{
+  n.addEventListener('click',()=>{
+    if(n.dataset.nav==='研究') showReport(true);
+    else if(n.dataset.nav==='筛选') showReport(false);
+    else {
+      document.querySelectorAll('.nvi').forEach(x=>
+        x.classList.toggle('on', x.dataset.nav===n.dataset.nav));
+      document.getElementById('mnav').classList.remove('open');
+    }
+  });
+});
+
 // ===== five-day buckets: vertical rows + success rate (as of today) =====
 /* 每桶「成功率」口径（2026-12-17 总裁定）：信号后 5 个交易日内
    任一收盘高于买入点（信号日收盘）1% 即成功（管道 win1 字段）；
@@ -805,6 +923,7 @@ function buildCards(){
     el.appendChild(div);
   });
   document.getElementById('ageNote').style.display = showRate ? '' : 'none';
+  renderReport();
   // 历史表现（60日观察窗加权评分）：旧数据无 stats 时整行不显示
   const srEl = document.getElementById('sr5');
   const st = M().stats;

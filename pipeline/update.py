@@ -190,6 +190,7 @@ def run_market(market: str) -> dict | None:
         row = info.loc[t]
         sig["ticker"] = t
         sig["name"] = str(row["name"])
+        sig["sector"] = (fund or {}).get("sector") or ""
         if market == "HK" and "mcap" in row and pd.notna(row["mcap"]):
             sig["mc"] = f"{row['mcap'] / 1e8:.0f}亿"
         out_signals.append(sig)
@@ -249,6 +250,153 @@ def run_market(market: str) -> dict | None:
     return block
 
 
+SECTOR_CN = {
+    "Technology": "科技", "Healthcare": "医疗保健",
+    "Financial Services": "金融", "Consumer Cyclical": "可选消费",
+    "Consumer Defensive": "必需消费", "Industrials": "工业",
+    "Energy": "能源", "Basic Materials": "原材料",
+    "Real Estate": "房地产", "Utilities": "公用事业",
+    "Communication Services": "通信服务",
+}
+
+
+def build_report(markets: dict) -> dict:
+    """自动量化报告（分市场总览/板块/类型/个股亮点），随 data.js 下发。
+
+    前端「研究」页渲染；headline 为一句话简报，挂在筛选页侧栏，
+    每轮更新（8 小时）自动刷新。"""
+    rep: dict = {"markets": {}, "headline": [],
+                 "authors": {
+                     "overview": {"name": "林晚晴", "title": "首席策略师",
+                                  "org": "QS 研究部"},
+                     "sectors": {"name": "陈默", "title": "板块分析师",
+                                 "org": "QS 研究部"},
+                     "types": {"name": "量化模型组", "title": "信号研究",
+                               "org": "QS 量化实验室"},
+                     "highlights": {"name": "苏青", "title": "个股研究员",
+                                    "org": "QS 研究部"},
+                     "months": {"name": "绩效评估组", "title": "评分跟踪",
+                                "org": "QS 绩效评估中心"},
+                 }}
+    for m, label in (("US", "美股"), ("HK", "港股")):
+        blk = markets.get(m)
+        if not blk:
+            continue
+        sigs = blk.get("signals") or []
+        n = len(sigs)
+        age0 = sum(1 for x in sigs if x["age"] == 0)
+        wk = sum(1 for x in sigs if x["weekly"])
+        failed = sum(1 for x in sigs if x.get("failed"))
+        obs = [x for x in sigs if x["age"] >= 1]
+        win1 = sum(1 for x in obs if x.get("win1"))
+        # 板块分布
+        sec: dict[str, list] = {}
+        for x in sigs:
+            name = SECTOR_CN.get(x.get("sector") or "",
+                                 x.get("sector") or "未分类")
+            sec.setdefault(name, []).append(x)
+        sectors = sorted(
+            ({"sector": k, "n": len(v),
+              "share": round(len(v) / n, 4) if n else 0,
+              "avg_lift": round(sum(x["lift"] for x in v) / len(v), 1)}
+             for k, v in sec.items()),
+            key=lambda d: -d["n"])[:8]
+        fund = blk.get("fund") or {}
+        pe_rows = sorted(
+            ({"ticker": x["ticker"], "name": x["name"],
+              "pe_ttm": fund[x["ticker"]]["pe_ttm"], "age": x["age"]}
+             for x in sigs
+             if (fund.get(x["ticker"]) or {}).get("pe_ttm")),
+            key=lambda d: d["pe_ttm"])[:5]
+        rep["markets"][m] = {
+            "label": label, "cutoff": blk.get("cutoff"),
+            "signals": n, "age0": age0, "weekly": wk,
+            "weekly_share": round(wk / n, 4) if n else 0,
+            "failed_share": round(failed / n, 4) if n else 0,
+            "win1_rate": round(win1 / len(obs), 4) if obs else None,
+            "fund_excluded": blk.get("fund_excluded"),
+            "sectors": sectors,
+            "stats": blk.get("stats") or {},
+            "top_lift": [{"ticker": x["ticker"], "name": x["name"],
+                          "lift": x["lift"], "age": x["age"],
+                          "weekly": x["weekly"]}
+                         for x in sorted(sigs, key=lambda x: -x["lift"])[:5]],
+            "top_gmax5": [{"ticker": x["ticker"], "name": x["name"],
+                           "gmax5": x["gmax5"], "age": x["age"]}
+                          for x in sorted(
+                              (x for x in sigs if x.get("gmax5") is not None),
+                              key=lambda x: -x["gmax5"])[:5]],
+            "low_pe": pe_rows,
+        }
+        top_sec = sectors[0] if sectors else None
+        line = (f"{label}信号 {n} 只，今日新增 {age0} 只，"
+                f"周线确认占 {wk / n:.0%}" if n else f"{label}暂无信号")
+        if top_sec and n:
+            line += (f"，信号最集中于{top_sec['sector']}"
+                     f"（{top_sec['n']} 只，占 {top_sec['share']:.0%}）")
+        st = blk.get("stats") or {}
+        if st.get("sr_score") is not None:
+            line += f"；历史加权评分 {st['sr_score']:.2%}"
+        rep["headline"].append(line + "。")
+        # 虚拟编辑点评（数据驱动模板，随每轮更新刷新）
+        mk = rep["markets"][m]
+        st = mk["stats"]
+        sub = st.get("sr_sub") or {}
+        mk["commentary"] = {}
+        if n:
+            mk["commentary"]["overview"] = (
+                f"{label}本轮共 {n} 只底背离信号，今日新增 {age0} 只，"
+                f"周线确认 {wk} 只（{wk / n:.0%}）。"
+                + (f"已观察信号中 {win1 / len(obs):.0%} 已在五日内涨过"
+                   f"买入点 1%，" if obs else "")
+                + f"已跌破信号低的占 {failed / n:.0%}，"
+                  f"财务过滤另剔除了 {blk.get('fund_excluded') or 0} 只"
+                  f"亏损股，剩下的信号质量相对干净。")
+            if sectors:
+                top3 = "、".join(f"{x['sector']} {x['n']} 只"
+                                 for x in sectors[:3])
+                mk["commentary"]["sectors"] = (
+                    f"信号分布上，{top3} 居前。"
+                    f"{sectors[0]['sector']}占全部信号 "
+                    f"{sectors[0]['share']:.0%}，平均 RSI 抬升 "
+                    f"{sectors[0]['avg_lift']} 点；板块越集中，"
+                    f"越要留意是板块系统性超跌还是个股独立见底。")
+            if sub.get("weekly") and sub.get("nowk"):
+                w_sc, n_sc = sub["weekly"]["score"], sub["nowk"]["score"]
+                verdict = ("周线确认在该市场确实筛得出好信号"
+                           if (w_sc or 0) > (n_sc or 0)
+                           else "周线确认在该市场并未带来更高评分，"
+                                "筛选时不必把它当硬门槛")
+                mk["commentary"]["types"] = (
+                    f"历史子集评分：周线确认 {w_sc:.2%}，未确认 "
+                    f"{n_sc:.2%}，{verdict}。RSI 抬升 5–10 点的信号"
+                    f"评分 {sub['lift_mid']['score']:.2%}，"
+                    f"小于 5 点的 {sub['lift_lo']['score']:.2%}，"
+                    f"大于等于 10 点的 {sub['lift_hi']['score']:.2%}。")
+            months = st.get("sr_months") or []
+            if len(months) > 1:
+                best = max(months, key=lambda x: x["score"])
+                worst = min(months, key=lambda x: x["score"])
+                mk["commentary"]["months"] = (
+                    f"近 12 个事件月评分在 {worst['score']:.2%} 到 "
+                    f"{best['score']:.2%} 之间波动，最好的是 "
+                    f"{best['m']}，最差的是 {worst['m']}。"
+                    f"最新事件月 {months[-1]['m']} 评分 "
+                    f"{months[-1]['score']:.2%}，"
+                    f"{'高于' if months[-1]['score'] > (st.get('sr_score') or 0) else '低于'}"
+                    f"两年均值 {st.get('sr_score', 0):.2%}。")
+            if mk["top_lift"]:
+                t0 = mk["top_lift"][0]
+                mk["commentary"]["highlights"] = (
+                    f"本轮 RSI 抬升最强的是 {t0['ticker']}"
+                    f"（{t0['name']}），抬升 {t0['lift']} 点，"
+                    f"日龄 {t0['age']} 天"
+                    f"{'，且有周线确认' if t0['weekly'] else ''}。"
+                    f"低 PE 榜上信号股估值最低的几只已列在下方，"
+                    f"便宜不等于见底，仍要看信号后五日表现。")
+    return rep
+
+
 def load_existing_markets() -> dict:
     """读取既有 data.js 中的各市场数据块（用于跨次运行合并）。"""
     if not DATA_JS.exists():
@@ -285,6 +433,8 @@ def main() -> int:
 
     rpt["generated_at"] = datetime.now(timezone.utc).strftime(
         "%Y-%m-%d %H:%M UTC")
+    rpt["report"] = build_report(rpt["markets"])
+    rpt["report"]["generated_at"] = rpt["generated_at"]
     DATA_JS.parent.mkdir(exist_ok=True)
     payload = json.dumps(rpt, ensure_ascii=False, separators=(",", ":"))
     DATA_JS.write_text(f"window.RPT_DATA={payload};\n", encoding="utf-8")

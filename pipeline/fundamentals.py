@@ -72,13 +72,16 @@ def _cache_fresh(cache: dict) -> bool:
 
 def _yf_info_one(ticker: str) -> dict:
     import yfinance as yf
-    out = {"pe_dyn": None, "eps_ttm": None, "eps_fwd": None}
+    out = {"pe_dyn": None, "eps_ttm": None, "eps_fwd": None,
+           "sector": None, "industry": None}
     for attempt in range(2):
         try:
             info = yf.Ticker(ticker).info or {}
             out["pe_dyn"] = info.get("forwardPE")
             out["eps_ttm"] = info.get("epsTrailingTwelveMonths")
             out["eps_fwd"] = info.get("epsForward")
+            out["sector"] = info.get("sector")
+            out["industry"] = info.get("industry")
             if out["eps_ttm"] is not None:
                 break
         except Exception:  # noqa: BLE001
@@ -265,6 +268,25 @@ def get_fundamentals(market: str, tickers: list[str]) -> dict[str, dict]:
     book: dict = cache.get(market) or {}
     fresh = _cache_fresh(cache)
     todo = [t for t in tickers if t not in book] if fresh else list(tickers)
+    # 板块回填：旧缓存无 sector 时只补 info 一项，不重抓财务全套
+    sector_todo = [t for t in tickers
+                   if t in book and "sector" not in book[t]] if fresh else []
+    if sector_todo:
+        log.info("[%s] 板块回填 %d 只…", market, len(sector_todo))
+        threads = YF_THREADS if market == "US" else 4
+        with ThreadPoolExecutor(max_workers=threads) as ex:
+            futs = {ex.submit(_yf_info_one, t): t for t in sector_todo}
+            for fut in as_completed(futs):
+                t = futs[fut]
+                try:
+                    info = fut.result()
+                    book[t]["sector"] = info.get("sector")
+                    book[t]["industry"] = info.get("industry")
+                except Exception:  # noqa: BLE001
+                    book[t]["sector"] = None
+                    book[t]["industry"] = None
+        cache[market] = book
+        _save_cache(cache)
     if todo:
         log.info("[%s] 财务数据抓取 %d 只（缓存%s）…", market, len(todo),
                  "新鲜补缺" if fresh else "过期全量")
