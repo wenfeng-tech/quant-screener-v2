@@ -144,6 +144,10 @@ def run_market(market: str) -> dict | None:
     sr_tfirst_sum = 0
     sr_from = ""
     sr_to = ""
+    # 子集评分（比信号质量）与月度评分（比时间），2026-12-17 总裁定
+    sr_sub = {k: [0, 0.0, 0] for k in
+              ("weekly", "nowk", "lift_lo", "lift_mid", "lift_hi")}
+    sr_months: dict[str, list] = {}
     for t, df in data.items():
         fund = fund_book.get(t)
         try:
@@ -162,6 +166,16 @@ def run_market(market: str) -> dict | None:
                     sr_from = ev["d2"]
                 if ev["d2"] > sr_to:
                     sr_to = ev["d2"]
+                keys = ["weekly" if ev["weekly"] else "nowk",
+                        "lift_lo" if ev["lift"] < 5 else
+                        "lift_mid" if ev["lift"] < 10 else "lift_hi"]
+                for k in keys:
+                    sr_sub[k][0] += 1
+                    sr_sub[k][1] += ev["score"]
+                    sr_sub[k][2] += 1 if ev["win"] else 0
+                mo = sr_months.setdefault(ev["d2"][:7], [0, 0.0])
+                mo[0] += 1
+                mo[1] += ev["score"]
         except Exception as e:  # noqa: BLE001
             log.debug("[%s] %s 历史事件扫描异常: %s", market, t, e)
         try:
@@ -202,6 +216,14 @@ def run_market(market: str) -> dict | None:
         "sr_horizon": signals.SR_HORIZON,
         "sr_from": sr_from,
         "sr_to": sr_to,
+        "sr_sub": {k: {"n": v[0],
+                       "score": round(v[1] / v[0], 4) if v[0] else None,
+                       "rate": round(v[2] / v[0], 4) if v[0] else None}
+                   for k, v in sr_sub.items()},
+        # 近 12 个事件月评分走势（事件须满 60 日观察窗，最新月滞后）
+        "sr_months": [{"m": m, "n": v[0],
+                       "score": round(v[1] / v[0], 4)}
+                      for m, v in sorted(sr_months.items())[-12:]],
     }
     block = {
         "label": MARKET_LABEL[market],

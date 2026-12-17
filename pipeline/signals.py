@@ -188,6 +188,54 @@ def detect_daily(df: pd.DataFrame) -> dict | None:
     return None
 
 
+def _rsi_np(close: np.ndarray, n: int = RSI_N) -> np.ndarray:
+    """Wilder RSI 的 numpy 版（与 wilder_rsi 同口径，供周线 as-of 用）。"""
+    delta = np.diff(close, prepend=close[0])
+    up = np.clip(delta, 0, None)
+    dn = np.clip(-delta, 0, None)
+    au = np.zeros(len(close)); ad = np.zeros(len(close))
+    alpha = 1 / n
+    for i in range(1, len(close)):
+        au[i] = au[i - 1] + alpha * (up[i] - au[i - 1])
+        ad[i] = ad[i - 1] + alpha * (dn[i] - ad[i - 1])
+    out = np.full(len(close), np.nan)
+    ok = np.arange(len(close)) >= n
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rs = np.where(ad > 0, au / np.where(ad > 0, ad, 1), np.nan)
+        out = np.where(ok, 100 - 100 / (1 + rs), np.nan)
+    out = np.where(ok & (ad == 0) & (au > 0), 100.0, out)
+    out = np.where(ok & (ad == 0) & (au == 0), 50.0, out)
+    return out
+
+
+def _weekly_confirm_asof(wk_close: np.ndarray, wk_labels, date, cur_close):
+    """事件日当时的周线确认：只用事件日之前（含当周至今）的周线。
+
+    wk_close/wk_labels 为全程周收盘（W-FRI）与周标签；当周未走完，
+    以事件日收盘作为当周周收盘。判定与 weekly_confirm 一致：
+    近 8 周内周收盘新低 + 周 RSI 未创新低且之后未跌破。"""
+    # 当周标签 = 事件日所在周的周五
+    friday = date + pd.Timedelta(days=(4 - date.weekday()) % 7)
+    pos = int(np.searchsorted(wk_labels.values,
+                              np.datetime64(friday.normalize())))
+    closes = np.concatenate([wk_close[:pos], [cur_close]])
+    if len(closes) < 30:
+        return False
+    rsi = _rsi_np(closes)
+    swings = _confirmed_swing_lows(closes, WK_FRACTAL_K)
+    n = len(closes)
+    for back in range(0, WK_LOOKBACK + 1):
+        w2 = n - 1 - back
+        if w2 < 15:
+            break
+        if not _provisional_low(w2, closes, WK_FRACTAL_K):
+            continue
+        if _find_pair(closes, rsi, swings, w2,
+                      RSI_MAX_WEEKLY, WK_FRACTAL_K, 30) is not None:
+            return True
+    return False
+
+
 def historical_events(df: pd.DataFrame,
                       horizon: int = SR_HORIZON,
                       min_sep: int = SR_MIN_SEP) -> list[dict]:
@@ -201,12 +249,11 @@ def historical_events(df: pd.DataFrame,
     min_sep 个交易日；min_sep 日内连出的信号视为同一簇，只记
     第一个事件日（其后 min_sep 日内的候选全部跳过）。
 
-    结果：信号后 horizon 个交易日内任一收盘严格跌破信号低记
-    失败（win=False），全程未跌破记成功（win=True）。只返回
-    已满 horizon 个后续交易日的事件，未满的不进分母。
-
-    返回 [{"d2": 日期字符串, "win": bool}, ...]，按日期升序。
-    这是当前股票池口径的回测（见 docstring 幸存者偏差说明）。
+    结果按信号点买入评价：观察窗 horizon 个交易日内任一收盘
+    涨过信号点记胜；评分 score = 最大涨幅/(1+达到天数/10)。
+    只返回已满 horizon 个后续交易日的事件，未满的不进分母。
+    每事件另带 lift（RSI 抬升）与 weekly（事件日当时周线确认），
+    供子集评分对比。这是当前股票池回测（幸存者偏差见模块说明）。
     """
     close = df["close"].to_numpy(float)
     rsi = wilder_rsi(df["close"]).to_numpy(float)
@@ -215,6 +262,9 @@ def historical_events(df: pd.DataFrame,
         return []
     swings = _confirmed_swing_lows(close, FRACTAL_K)
     dates = df.index
+    wk = df["close"].resample("W-FRI").last().dropna()
+    wk_close = wk.to_numpy(float)
+    wk_labels = wk.index
     events: list[dict] = []
     next_ok = 0                    # 下一事件允许的最早下标（去重）
     # i2 上限 n-1-horizon：保证信号后有满 horizon 个交易日
@@ -240,6 +290,9 @@ def historical_events(df: pd.DataFrame,
             "tmax": tmax,
             "tfirst": int(above[0]) + 1 if len(above) else None,
             "score": gmax / (1 + tmax / 10),
+            "lift": float(rsi[i2] - rsi[i1]),
+            "weekly": _weekly_confirm_asof(
+                wk_close, wk_labels, dates[i2], float(close[i2])),
         })
         next_ok = i2 + min_sep
     return events

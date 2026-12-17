@@ -253,6 +253,9 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
 .fund-empty{color:var(--faint);font-size:12.5px;padding:6px 0 2px}
 .fund-excl{margin-top:7px;font-size:10.5px;color:var(--faint);line-height:1.5}
 .sr5 .sr-note{display:block;margin-top:2px;font-size:10px;color:var(--faint)}
+.sr-months{display:flex;align-items:flex-end;gap:2px;height:34px;margin-top:6px}
+.sr-months i{flex:1;background:var(--accent,#2f9e8f);border-radius:2px 2px 0 0;min-height:2px;opacity:.75}
+.sr-months i:last-child{opacity:1}
 #btnBack{display:none;flex:none;border:1px solid var(--line2);background:var(--panel2);
   color:var(--txt);border-radius:8px;padding:8px 14px;font-size:13.5px;font-weight:600;min-height:40px}
 
@@ -363,7 +366,7 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
 
 <header class="topbar">
   <button class="hbg" id="hbg" aria-label="菜单"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v1.6</small></span></div>
+  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v1.7</small></span></div>
   <nav class="nav" id="mainNav">
     <div class="nvi on" data-nav="筛选">筛选</div>
     <div class="nvi" data-nav="行情">行情</div>
@@ -808,7 +811,23 @@ function buildCards(){
   if(st && st.sr_n > 0 && st.sr_rate !== null && st.sr_rate !== undefined){
     srEl.style.display = '';
     srEl.title = `口径：近2年全部底背离事件（每事件进账、同股10日内去重、三低修正后信号），信号点买入，${st.sr_horizon||60}个交易日内任一收盘涨过信号点记胜；加权评分 = 最大涨幅/(1+达到最大涨幅天数/10) 的事件均值，涨得越快越高分越高；平均最大涨幅 ${(st.sr_gmax*100).toFixed(1)}%，平均首次涨过信号点 ${st.sr_tfirst} 天；胜 ${st.sr_win} / 共 ${st.sr_n}，事件区间 ${st.sr_from} ~ ${st.sr_to}。当前股票池回测，含幸存者偏差，不是实盘战绩。`;
-    srEl.innerHTML = `历史表现（信号后${st.sr_horizon||60}日）胜率 <b>${(st.sr_rate*100).toFixed(1)}%</b> · 加权评分 <b>${(st.sr_score*100).toFixed(2)}%</b> · ${st.sr_n.toLocaleString()} 个信号 · 近2年回测` +
+    const pct2 = v => v===null||v===undefined ? '—' : (v*100).toFixed(2)+'%';
+    const usSt = D.markets.US && D.markets.US.stats;
+    const hkSt = D.markets.HK && D.markets.HK.stats;
+    let extra = '';
+    if(usSt && hkSt && usSt.sr_score!==undefined && hkSt.sr_score!==undefined)
+      extra += `<span class="sr-note">评分对比 美股 <b>${pct2(usSt.sr_score)}</b> · 港股 <b>${pct2(hkSt.sr_score)}</b></span>`;
+    const sub = st.sr_sub;
+    if(sub && sub.weekly && sub.nowk)
+      extra += `<span class="sr-note">周线确认评分 <b>${pct2(sub.weekly.score)}</b>（${sub.weekly.n}）· 未确认 <b>${pct2(sub.nowk.score)}</b>（${sub.nowk.n}）</span>` +
+        `<span class="sr-note">RSI抬升 &lt;5 <b>${pct2(sub.lift_lo.score)}</b> · 5–10 <b>${pct2(sub.lift_mid.score)}</b> · ≥10 <b>${pct2(sub.lift_hi.score)}</b></span>`;
+    if(st.sr_months && st.sr_months.length > 1){
+      const mx = Math.max(...st.sr_months.map(x=>x.score), 0.0001);
+      extra += `<span class="sr-note">近12个事件月评分走势（${st.sr_months[0].m} ~ ${st.sr_months[st.sr_months.length-1].m}）</span>` +
+        '<span class="sr-months">' + st.sr_months.map(x=>
+          `<i style="height:${Math.max(6,Math.round(x.score/mx*100))}%" title="${x.m} 评分 ${pct2(x.score)} · ${x.n} 个事件"></i>`).join('') + '</span>';
+    }
+    srEl.innerHTML = `历史表现（信号后${st.sr_horizon||60}日）胜率 <b>${(st.sr_rate*100).toFixed(1)}%</b> · 加权评分 <b>${(st.sr_score*100).toFixed(2)}%</b> · ${st.sr_n.toLocaleString()} 个信号 · 近2年回测` + extra +
       ((M().fund || M().fund_excluded !== undefined) ? '<span class="sr-note">已剔除 PE/每股收益为负</span>' : '');
   } else if(st && st.sr5_n > 0 && st.sr5 !== null && st.sr5 !== undefined){
     srEl.style.display = '';
