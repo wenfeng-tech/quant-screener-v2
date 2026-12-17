@@ -523,13 +523,39 @@ body{font-size:14px;line-height:1.6}
 @media (max-width:1023px){.report{height:calc(100vh - 100px)}}
 .idx-status{margin-left:auto;font-size:12.5px;color:var(--sub);padding-bottom:8px}
 .idx-status b{color:var(--txt)}
+
+/* ===== v2.5 筛选页：信号进图表 + 下方三栏 ===== */
+.sidebar{flex:1.2 1 0;min-width:172px}
+.col2{flex:2.8 1 0}
+.side-h{white-space:nowrap}
+.age-sub{white-space:nowrap;font-size:11.5px}
+.stats{display:none!important}
+.fund{display:none!important}
+.chartCard{position:relative;overflow-y:auto}
+.chart-overlay{position:absolute;left:70px;top:118px;z-index:5;background:color-mix(in srgb,var(--panel) 82%,transparent);
+  border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--sub);
+  line-height:1.7;pointer-events:none;backdrop-filter:blur(3px)}
+.chart-overlay b{color:var(--txt)}
+.stk-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid var(--line)}
+@media (max-width:1023px){.stk-cols{grid-template-columns:1fr}}
+.stk-col{padding:14px 16px;border-right:1px solid var(--line)}
+.stk-col:last-child{border-right:none}
+.stk-col h3{font-size:15px;margin:0 0 10px;color:var(--txt)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px;color:var(--sub)}
+.kv b{color:var(--txt);font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.fin-row{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:8px;cursor:pointer}
+.fin-row:hover{background:var(--panel2)}
+.fin-row .fl{font-size:13px;color:var(--sub);width:96px;flex:none}
+.fin-row .fv{font-size:16px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums}
+.fin-row .fs{font-size:11px;color:var(--faint)}
+.fin-row svg{margin-left:auto;flex:none}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <button class="hbg" id="hbg" aria-label="菜单"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v2.4</small></span></div>
+  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v2.5</small></span></div>
   <nav class="nav" id="mainNav">
     <div class="nvi on" data-nav="首页">首页</div>
     <div class="nvi" data-nav="筛选">筛选</div>
@@ -641,9 +667,11 @@ body{font-size:14px;line-height:1.6}
         <span class="it"><span class="sw" style="background:var(--down);width:8px;height:8px;border-radius:50%"></span>背离低点</span>
         <span class="it" style="margin-left:auto;color:var(--faint)" id="zoomHint">滚轮缩放 · 拖拽平移 · ↑↓ 切换股票</span>
       </div>
+      <div class="chart-overlay" id="chartOverlay" style="display:none"></div>
       <div id="chart" style="display:none"></div>
       <div class="chartEmpty" id="chartEmpty"><div class="ico"><svg viewBox="0 0 24 24" style="width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"><path d="M3 3v18h18"/><path d="M6 15l4-5 3.5 3.5L19 7"/><path d="M15 7h4v4"/></svg></div><div id="chartEmptyMsg">点击任意一只股票，查看其K线背离结构</div></div>
       <div class="stats" id="stats" style="display:none"></div>
+      <div class="stk-cols" id="stkCols" style="display:none"></div>
       <div class="fund" id="fundPanel" style="display:none">
         <div class="fund-h">基础财务<span class="hint">点卡片看近三年趋势</span></div>
         <div class="fund-empty" id="fundEmpty" style="display:none">暂无财务数据</div>
@@ -1220,7 +1248,7 @@ function renderMy(){
         <span>${r.age===null||r.age===undefined?'当前无信号':`日龄 ${r.age} · 抬升 ${r.lift}${r.weekly?' · 周线确认':''}${r.failed?' · 已跌破':''}${r.win1?' · 已涨超1%':''}`}</span></div>`).join('')+'</div>';
   }
   html+=`<div class="rep-card wide"><div class="rep-title">工具与关于</div>
-    <div class="rep-text">版本 v2.4 · 数据更新 ${escHtml(D.generated_at||'—')} · 美股截止 ${(D.markets.US||{}).cutoff||'—'} · 港股截止 ${(D.markets.HK||{}).cutoff||'—'}</div>
+    <div class="rep-text">版本 v2.5 · 数据更新 ${escHtml(D.generated_at||'—')} · 美股截止 ${(D.markets.US||{}).cutoff||'—'} · 港股截止 ${(D.markets.HK||{}).cutoff||'—'}</div>
     <div class="tool-row"><button id="myRefresh">刷新数据</button>
     <button id="myExport">导出筛选结果 CSV</button>
     <button id="myTheme">切换主题</button></div></div>`;
@@ -1724,6 +1752,8 @@ function hideChart(){
   document.getElementById('chartEmpty').style.display='flex';
   document.getElementById('chartEmptyMsg').textContent = '点击任意一只股票，查看其K线背离结构';
   document.getElementById('fundPanel').style.display = 'none';
+  document.getElementById('stkCols').style.display='none';
+  document.getElementById('chartOverlay').style.display='none';
   fundCtx = null;
   document.body.classList.remove('chart-open');
 }
@@ -1771,6 +1801,60 @@ function statHTML(s){
   return items.map(([k,v])=>`<div class="stat"><div class="sl">${k}</div><div class="sv">${v}</div></div>`).join('');
 }
 
+function renderStkCols(s){
+  const el=document.getElementById('stkCols');
+  el.style.display='grid';
+  const md=M(), f=fundOf(curM,s.ticker);
+  const pct1=v=>(v>=0?'+':'')+v.toFixed(1)+'%';
+  const sectorPeers=(md.signals||[]).filter(x=>x.sector&&x.sector===s.sector&&x.ticker!==s.ticker);
+  const kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
+  // 简况
+  let brief=`<div class="stk-col"><h3>简况</h3>`+
+    kv('公司',escHtml(s.name||'—'))+kv('市场',escHtml(md.label||curM))+
+    kv('板块',escHtml(s.sector||'—'))+kv('市值',s.mc||'—')+
+    kv('最新价',s.last)+kv('信号后涨跌',pct1(s.post))+
+    kv('52周高 / 低',(s.hi52??'—')+' / '+(s.lo52??'—'))+
+    kv('距信号低',pct1((s.last/s.c2-1)*100))+
+    kv('量比（对20日均量）',s.vol_ratio??'—')+
+    kv('同板块信号',sectorPeers.length+' 只')+'</div>';
+  // 财务
+  const finRow=(kind,label,val,sub,trend)=>{
+    const spark=trend&&trend.length>1?sparkSVG(trend.filter(v=>v!==null&&v!==undefined)):'';
+    return `<div class="fin-row" data-fin="${kind}"><span class="fl">${label}</span>
+      <span><span class="fv">${fmtFund(val)}</span> <span class="fs">${sub}</span></span>
+      <span style="margin-left:auto;width:84px">${spark}</span></div>`;
+  };
+  let fin=`<div class="stk-col"><h3>财务 <span style="font-size:11px;color:var(--faint);font-weight:400">点行看近三年</span></h3>`;
+  if(f){
+    fin+=finRow('pe_dyn','PE动态（预测）',f.pe_dyn,'预测EPS '+fmtFund(f.eps_fwd),null)+
+      finRow('pe_static','PE静态',f.pe_static,'年度EPS '+fmtFund(f.eps_annual),f.pe_static_trend)+
+      finRow('pe_ttm','PE(TTM)',f.pe_ttm,'近四季',f.pe_ttm_trend)+
+      finRow('eps_ttm','每股收益',f.eps_ttm,'近四季合计',(f.eps_points||[]).map(p=>p[1]));
+  } else fin+='<div class="rep-text">暂无财务数据。</div>';
+  fin+='</div>';
+  // 资讯
+  const state=s.failed?`信号后已跌破信号低（${s.fail_date||''}），底背离结构失效，苏青建议移出观察名单或等新信号。`
+    :s.win1?`信号后五日内已涨过买入点 1%，短线验证通过${s.weekly?'，且有周线确认背书':''}。`
+    :s.age===0?`今日新出底背离信号，RSI 抬升 ${s.lift.toFixed(1)}${s.weekly?'，周线同步确认':''}，列入观察。`
+    :`信号日龄 ${s.age} 天，信号后 ${pct1(s.post)}，${s.weekly?'周线确认在身':'暂无周线确认'}，结构${s.post>=0?'保持完好':'承压'}。`;
+  let news=`<div class="stk-col"><h3>资讯</h3>
+    ${byline({name:'苏青',title:'个股研究员',org:'QS 研究部'})}
+    <div class="rep-text">${escHtml(s.ticker)} ${escHtml(s.name||'')}：${state}</div>`;
+  if(sectorPeers.length){
+    news+=`<div class="rep-mkt" style="margin-top:10px">同板块信号（${escHtml(s.sector)}）</div>`+
+      sectorPeers.slice(0,3).map(x=>`<div class="hl-row" data-t="${escHtml(x.ticker)}">
+        <span><span class="ht">${escHtml(x.ticker)}</span> ${escHtml(x.name||'')}</span>
+        <span>抬升 ${x.lift} · 日龄 ${x.age}</span></div>`).join('');
+  }
+  news+='</div>';
+  el.innerHTML=brief+fin+news;
+  el.querySelectorAll('.fin-row').forEach(r=>r.onclick=()=>openFundTrend(r.dataset.fin));
+  el.querySelectorAll('.hl-row').forEach(r=>r.onclick=()=>{
+    const sig=(M().signals||[]).find(x=>x.ticker===r.dataset.t);
+    if(sig){curAge=sig.age;buildCards();render();showChart(r.dataset.t);}
+  });
+}
+
 function ma(arr, n){
   return arr.map((_,i)=> i<n-1 ? null : +(arr.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n).toFixed(2));
 }
@@ -1787,9 +1871,12 @@ function showChart(t){
   document.getElementById('chartEmpty').style.display='none';
   document.getElementById('chart').style.display='block';
   document.getElementById('chartHead').style.display='flex';
-  const statsEl = document.getElementById('stats');
-  statsEl.style.display='grid';
-  statsEl.innerHTML = statHTML(s);
+  const ov=document.getElementById('chartOverlay');
+  ov.style.display='';
+  ov.innerHTML=`信号日 <b>${s.d2}</b> 收盘 <b>${s.c2}</b> · RSI <b>${s.r2.toFixed(1)}</b><br>`+
+    `前低 <b>${s.d1}</b> 收盘 <b>${s.c1}</b> · RSI <b>${s.r1.toFixed(1)}</b><br>`+
+    `RSI抬升 <b>+${s.lift.toFixed(1)}</b> · 日龄 <b>${s.age}天</b> · ${s.weekly?'<b>周线确认</b>':'周线未确认'}${s.failed?' · <b>已跌破</b>':''}`;
+  renderStkCols(s);
   document.getElementById('chT').innerHTML = `${t}<span class="stk-name">${s.name||''}</span>`;
   document.getElementById('chSub').innerHTML =
     `${md.label || curM} · 信号日 ${s.d2} · 日龄 ${s.age} 天` +
@@ -1831,10 +1918,10 @@ function showChart(t){
       {name:'日K线',type:'candlestick',data:ohlc,
        itemStyle:{color:upCol,color0:dnCol,borderColor:upCol,borderColor0:dnCol},
        markPoint:{data:[
-         {coord:[i1, ohlc[i1][2]], itemStyle:{color:dnCol}, symbol:'pin', symbolSize:34,
-          label:{show:true, formatter:'前低', color:'#fff', fontSize:9}},
-         {coord:[i2, ohlc[i2][2]], itemStyle:{color:dnCol}, symbol:'pin', symbolSize:34,
-          label:{show:true, formatter:'信号', color:'#fff', fontSize:9}}
+         {coord:[i1, ohlc[i1][2]], itemStyle:{color:dnCol}, symbol:'pin', symbolSize:52,
+          label:{show:true, formatter:'前低\n'+s.d1.slice(5)+' '+s.c1, color:'#fff', fontSize:9, lineHeight:11}},
+         {coord:[i2, ohlc[i2][2]], itemStyle:{color:dnCol}, symbol:'pin', symbolSize:52,
+          label:{show:true, formatter:'信号\n'+s.d2.slice(5)+' '+s.c2, color:'#fff', fontSize:9, lineHeight:11}}
        ]},
        markLine:{silent:true,symbol:'none',lineStyle:{color:dnCol,type:'dotted',width:1.6},
          data:[[{coord:[i1,closes[i1]]},{coord:[i2,closes[i2]]}]]}},
@@ -1868,13 +1955,7 @@ function fitChart(){
     if(chart) chart.resize();
     return;
   }
-  const card = document.querySelector('.chartCard');
-  let h = card.clientHeight - 2;
-  ['chartHead','legendRow','stats','fundPanel'].forEach(id=>{
-    const n = document.getElementById(id);
-    if(n && n.style.display!=='none') h -= n.offsetHeight;
-  });
-  el.style.height = Math.max(200, h)+'px';
+  el.style.height = '460px';
   if(chart) chart.resize();
 }
 window.addEventListener('resize', ()=>{

@@ -191,6 +191,13 @@ def run_market(market: str) -> dict | None:
         sig["ticker"] = t
         sig["name"] = str(row["name"])
         sig["sector"] = (fund or {}).get("sector") or ""
+        tail = df.iloc[-252:]
+        sig["hi52"] = round(float(tail["high"].max()), 2)
+        sig["lo52"] = round(float(tail["low"].min()), 2)
+        vols = df["volume"].dropna()
+        if len(vols) > 20 and float(vols.iloc[-21:-1].mean()) > 0:
+            sig["vol_ratio"] = round(float(vols.iloc[-1]) /
+                                     float(vols.iloc[-21:-1].mean()), 2)
         if market == "HK" and "mcap" in row and pd.notna(row["mcap"]):
             sig["mc"] = f"{row['mcap'] / 1e8:.0f}亿"
         out_signals.append(sig)
