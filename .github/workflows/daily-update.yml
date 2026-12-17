@@ -2,10 +2,9 @@ name: 每日数据更新
 
 on:
   schedule:
-    # 港股收盘后：16:48 HKT = 08:48 UTC（工作日），只更新港股
-    - cron: '48 8 * * 1-5'
-    # 美股收盘后：21:52 UTC（覆盖美东冬令时收盘 21:00 UTC + 缓冲），更新全部
-    - cron: '52 21 * * 1-5'
+    # 每八小时更新全部：北京时间 09:00 / 17:00 / 01:00（UTC 01:00 / 09:00 / 17:00）
+    # 17:00 在港股收盘后，09:00 在美股收盘后
+    - cron: '0 1,9,17 * * *'
   workflow_dispatch:
     inputs:
       market:
@@ -42,8 +41,6 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             M="${{ github.event.inputs.market || 'all' }}"
-          elif [ "${{ github.event.schedule }}" = "48 8 * * 1-5" ]; then
-            M="hk"
           else
             M="all"
           fi
