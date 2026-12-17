@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from . import quotes, signals
+from . import fundamentals, quotes, signals
 from .universe import get_universe
 
 log = logging.getLogger("update")
@@ -108,9 +108,33 @@ def run_market(market: str) -> dict | None:
             df = data[t]
             if df.index[-1].normalize() > modal_day:
                 data[t] = df[df.index.normalize() <= modal_day]
+    # 财务过滤（2026-12-17 总裁定）：PE/每股收益为负剔除。
+    # 当前信号查当前 EPS 符号；历史事件查信号日当时已披露 EPS
+    # （point-in-time），不用今天的财务回筛过去。覆盖率不足时
+    # 本次跳过过滤，防数据源故障把信号清空。
+    fund_book = fundamentals.get_fundamentals(market, list(data))
+    determinable = sum(1 for t in data
+                       if fundamentals.determinable(fund_book.get(t)))
+    fund_on = determinable >= fundamentals.MIN_COVERAGE * max(1, len(data))
+    fund_excluded = sum(1 for t in data
+                        if not fundamentals.current_pass(fund_book.get(t)))
+    log.info("[%s] 财务覆盖 %d/%d，过滤%s，剔除 %d 只",
+             market, determinable, len(data),
+             "启用" if fund_on else "跳过（覆盖不足）",
+             fund_excluded if fund_on else 0)
+
     out_signals: list[dict] = []
     series: dict[str, dict] = {}
+    fund_blocks: dict[str, dict] = {}
     cutoff = ""
+    for df in data.values():
+        last = df.index[-1].strftime("%Y-%m-%d")
+        if last > cutoff:
+            cutoff = last
+    # 历史成功率事件窗口：近 2 年（行情已拉 4 年供财务趋势，
+    # 成功率窗口不变，保持与旧口径可比）。
+    sr_floor = (pd.Timestamp(cutoff) - pd.Timedelta(days=730)
+                ).strftime("%Y-%m-%d") if cutoff else ""
     # 历史成功率（固定 5 日口径回测）：扫全部股票的历史事件，
     # 不只当前有信号的股票；口径见 signals.historical_events。
     sr_win = 0
@@ -118,10 +142,13 @@ def run_market(market: str) -> dict | None:
     sr_from = ""
     sr_to = ""
     for t, df in data.items():
-        if df.index[-1].strftime("%Y-%m-%d") > cutoff:
-            cutoff = df.index[-1].strftime("%Y-%m-%d")
+        fund = fund_book.get(t)
         try:
             for ev in signals.historical_events(df):
+                if ev["d2"] < sr_floor:
+                    continue
+                if fund_on and not fundamentals.pit_pass(fund, ev["d2"]):
+                    continue
                 sr_n += 1
                 sr_win += 1 if ev["win"] else 0
                 if not sr_from or ev["d2"] < sr_from:
@@ -137,6 +164,8 @@ def run_market(market: str) -> dict | None:
             continue
         if sig is None:
             continue
+        if fund_on and not fundamentals.current_pass(fund):
+            continue
         row = info.loc[t]
         sig["ticker"] = t
         sig["name"] = str(row["name"])
@@ -144,6 +173,11 @@ def run_market(market: str) -> dict | None:
             sig["mc"] = f"{row['mcap'] / 1e8:.0f}亿"
         out_signals.append(sig)
         series[t] = build_series(df)
+        if fund:
+            try:
+                fund_blocks[t] = fundamentals.build_fund_block(fund, df)
+            except Exception as e:  # noqa: BLE001
+                log.debug("[%s] %s 财务块构建异常: %s", market, t, e)
 
     out_signals.sort(key=lambda s: (s["age"], -s["lift"]))
     # stats：历史成功率（信号后 5 个交易日未跌破才算成，只统计
@@ -167,7 +201,10 @@ def run_market(market: str) -> dict | None:
         "stats": stats,
         "signals": out_signals,
         "series": series,
+        "fund": fund_blocks,
     }
+    if fund_on:
+        block["fund_excluded"] = fund_excluded
     log.info("[%s] 信号 %d 只（周线确认 %d）", market, len(out_signals),
              sum(1 for s in out_signals if s["weekly"]))
     log.info("[%s] 历史成功率(信号后%d日未跌破) %s（%d/%d，%s~%s）",

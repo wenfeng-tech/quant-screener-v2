@@ -84,7 +84,7 @@ def _em_one(secids: list[str], beg: str, end: str) -> pd.DataFrame | None:
 
 def em_download(market: str, tickers: list[str],
                 exchanges: dict[str, str] | None = None) -> tuple[dict, list[str]]:
-    beg = (datetime.utcnow() - timedelta(days=760)).strftime("%Y%m%d")
+    beg = (datetime.utcnow() - timedelta(days=1460)).strftime("%Y%m%d")
     end = datetime.utcnow().strftime("%Y%m%d")
     ok: dict[str, pd.DataFrame] = {}
     jobs = {t: _em_secids(market, t, (exchanges or {}).get(t, ""))
@@ -129,7 +129,7 @@ def yf_download(tickers: list[str]) -> tuple[dict, list[str]]:
         df = None
         for attempt in range(3):
             try:
-                df = yf.download(" ".join(batch), period="2y", interval="1d",
+                df = yf.download(" ".join(batch), period="4y", interval="1d",
                                  auto_adjust=True, group_by="ticker",
                                  threads=True, progress=False)
                 if df is not None and len(df):

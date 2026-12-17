@@ -9,10 +9,10 @@ RSI(14) 经典底背离形态，按信号日龄分桶（0–5 天），并叠加
 
 ## 在线访问
 
-👉 **https://wenfeng-tech.github.io/<仓库名>/**
+👉 **https://wenfeng-tech.github.io/quant-screener-v2/**
 
-（仓库名定了之后，把 `<仓库名>` 换成实际仓库名即为桌面站地址；
-数据文件地址为 `https://wenfeng-tech.github.io/<仓库名>/data.js`。）
+网页版一份文件自适应：宽屏为电脑版三列布局，窄屏自动切手机版布局。
+数据文件地址为 `https://wenfeng-tech.github.io/quant-screener-v2/data.js`。
 
 ## 股票池
 
@@ -59,6 +59,20 @@ RSI(14) 经典底背离形态，按信号日龄分桶（0–5 天），并叠加
 近2年回测」。这是**当前股票池的回测**：已退市/调出股票池的股票历史信号
 不在样本内，存在幸存者偏差，不是实盘战绩。
 
+**财务过滤（PE / 每股收益为负剔除）**：信号与历史成功率都先过一道财务
+门槛——PE 动态、静态、TTM 任一为负，或每股收益为负，剔除。Yahoo 的
+TTM 市盈率在亏损时给空值而非负数，只查 PE<0 会漏掉亏损股，故以每股
+收益符号为准一票剔除：EPS(TTM)、EPS(预测)、最近完整财年 EPS 任一
+≤0 或缺失即剔除。PE(TTM)=现价/EPS(TTM)，PE(静态)=现价/最近财年 EPS，
+PE(动态)=Yahoo forwardPE（分析师预测口径，无历史序列，界面只给当前值）。
+历史事件按**信号日当时已披露**的 EPS 过滤（point-in-time），不用今天的
+财务回筛过去，避免前视偏差：美股 EPS 历史来自 SEC EDGAR
+（EarningsPerShareDiluted，带真实披露日），港股来自 Yahoo 利润表
+净利润/股数推算，披露日以报告期结束+滞后近似（年报 +90 天、
+半年报/季报 +60 天）。财务数据缓存于 `data/fundamentals_cache.json`，
+7 天刷新一次；覆盖率低于 70% 时本次跳过过滤，防数据源故障清空信号。
+前端图表下方显示三种 PE 与每股收益，点开看近三年趋势（动态 PE 除外）。
+
 **周线双重确认**：周线 RSI(14) 同样出现「收盘新低 + RSI 未创新低」
 （±3 周分形前低，新低在近 8 周内）。
 
@@ -82,9 +96,10 @@ yfinance（复权）、东方财富兜底。不同数据源的分红复权口径
 前端改动（`app/index.html` / `app/vendor/`）推送后由
 `.github/workflows/deploy-pages.yml` 直接重新部署，不必跑完整数据管道。
 
-## 移动版与 Mac 版
+## Mac 版、iOS 版与移动版
 
-移动版与 Mac 版不在本仓库，它们是本仓库 `app/data.js` 的消费者：
+Mac 版、iOS 版与移动版不在本仓库，它们是本仓库 `app/data.js` 的消费者，
+界面与网页版同一份源码（宽屏三列、窄屏移动布局）：
 启动时远程拉取本站 `data.js`（每日自动更新的最新数据），拉不到时用各自
 包内快照兜底。本仓库改名或换地址后，两个客户端的数据地址要同步改。
 
@@ -104,8 +119,9 @@ pipeline/
   universe.py         股票池构建（IWB 持仓 / 港交所名单 × 东财市值）
   quotes.py           行情下载（东方财富 + yfinance 双源互备）
   signals.py          RSI(14) Wilder + 底背离检测（含失败信号标记、历史事件扫描）+ 周线确认
-  update.py           主入口：生成 app/data.js（含 stats 历史成功率）
-data/                 股票池快照（抓取失败时的兜底）
+  fundamentals.py     PE/每股收益财务过滤与趋势（Yahoo 当前值 + EDGAR/Yahoo EPS 历史，point-in-time）
+  update.py           主入口：生成 app/data.js（含 stats 历史成功率、fund 财务块）
+data/                 股票池快照 + 财务缓存 fundamentals_cache.json（7 天刷新）
 .github/workflows/    每日自动更新 + Pages 部署
 ```
 
