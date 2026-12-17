@@ -363,7 +363,7 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
 
 <header class="topbar">
   <button class="hbg" id="hbg" aria-label="菜单"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v1.5</small></span></div>
+  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v1.6</small></span></div>
   <nav class="nav" id="mainNav">
     <div class="nvi on" data-nav="筛选">筛选</div>
     <div class="nvi" data-nav="行情">行情</div>
@@ -402,7 +402,7 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
     </div>
 
     <div class="side-sec" id="ageSec">
-      <div class="side-h">五日信号<span class="side-note" id="ageNote" style="display:none">成功率 · 截至今日</span></div>
+      <div class="side-h">五日信号<span class="side-note" id="ageNote" style="display:none">成功率 · 五日内涨超1%</span></div>
       <div class="ages" id="cards"></div>
       <div class="sr5" id="sr5" style="display:none"></div>
       <div class="fund-excl" id="fundExcl" style="display:none"></div>
@@ -777,38 +777,43 @@ document.querySelectorAll('#mktSwitch button').forEach(b=>b.onclick = ()=>{
 });
 
 // ===== five-day buckets: vertical rows + success rate (as of today) =====
-/* 每桶「成功率」是截至今日的快照口径（日龄0必然100%、各桶
-   观察期不同不可比、旧失败会被新信号顶掉），与下方历史
-   成功率行（固定5日口径，管道 stats）不是一回事。 */
+/* 每桶「成功率」口径（2026-12-17 总裁定）：信号后 5 个交易日内
+   任一收盘高于买入点（信号日收盘）1% 即成功（管道 win1 字段）；
+   日龄不足 5 天按已观察天数判，日龄 0 尚无观察日显示 —。
+   与下方历史表现行（60 日观察窗加权评分）不是一回事。 */
 function buildCards(){
   const el = document.getElementById('cards');
   if(!el) return;
   const sigs = M().signals || [];
-  const showRate = hasFailedData();
+  const showRate = (M().signals || []).some(s => 'win1' in s);
   el.innerHTML = '';
   AGE_LABEL.forEach((lab,a)=>{
     const lst = sigs.filter(s=>s.age===a);
     const wk = lst.filter(s=>s.weekly).length;
-    const failedN = lst.filter(s=>s.failed).length;
-    const rate = lst.length ? Math.round((lst.length-failedN)/lst.length*100) : null;
+    const winN = lst.filter(s=>s.win1).length;
+    const rate = (lst.length && a > 0) ? Math.round(winN/lst.length*100) : null;
     const div = document.createElement('div');
     div.className = 'age-row' + (a===curAge ? ' on' : '');
     div.innerHTML = `<div class="age-top"><span class="al">${lab}</span>
       <span class="an">${lst.length}<small>只</small></span></div>
       <div class="age-sub"><span class="aw">周线确认 ${wk}</span>
-      ${showRate ? `<span class="ar" title="未跌破 ${lst.length-failedN} / 共 ${lst.length}，已跌破 ${failedN}（截至今日，各日龄桶观察期不同，不可比）">成功率 <b>${rate===null?'—':rate+'%'}</b></span>` : ''}</div>`;
+      ${showRate ? `<span class="ar" title="成功 ${winN} / 共 ${lst.length}：信号后5个交易日内任一收盘高于买入点1%即成功${a<5?'（本桶已观察'+a+'天）':''}">成功率 <b>${rate===null?'—':rate+'%'}</b></span>` : ''}</div>`;
     div.onclick = ()=>{ curAge = a; buildCards(); render(); };
     el.appendChild(div);
   });
   document.getElementById('ageNote').style.display = showRate ? '' : 'none';
-  // 历史成功率（固定期限回测）：旧数据无 stats 时整行不显示
+  // 历史表现（60日观察窗加权评分）：旧数据无 stats 时整行不显示
   const srEl = document.getElementById('sr5');
   const st = M().stats;
-  if(st && st.sr5_n > 0 && st.sr5 !== null && st.sr5 !== undefined){
+  if(st && st.sr_n > 0 && st.sr_rate !== null && st.sr_rate !== undefined){
     srEl.style.display = '';
-    srEl.title = `口径：近2年全部底背离事件（每事件进账、同股10日内去重），信号后${st.sr5_horizon||5}个交易日未跌破才算成，只统计已满${st.sr5_horizon||5}日的事件；成功 ${st.sr5_win} / 共 ${st.sr5_n}，事件区间 ${st.sr5_from} ~ ${st.sr5_to}。当前股票池回测，含幸存者偏差，不是实盘战绩。`;
-    srEl.innerHTML = `历史成功率（信号后${st.sr5_horizon||5}日未跌破）<b>${(st.sr5*100).toFixed(1)}%</b> · ${st.sr5_n.toLocaleString()} 个信号 · 近2年回测` +
+    srEl.title = `口径：近2年全部底背离事件（每事件进账、同股10日内去重、三低修正后信号），信号点买入，${st.sr_horizon||60}个交易日内任一收盘涨过信号点记胜；加权评分 = 最大涨幅/(1+达到最大涨幅天数/10) 的事件均值，涨得越快越高分越高；平均最大涨幅 ${(st.sr_gmax*100).toFixed(1)}%，平均首次涨过信号点 ${st.sr_tfirst} 天；胜 ${st.sr_win} / 共 ${st.sr_n}，事件区间 ${st.sr_from} ~ ${st.sr_to}。当前股票池回测，含幸存者偏差，不是实盘战绩。`;
+    srEl.innerHTML = `历史表现（信号后${st.sr_horizon||60}日）胜率 <b>${(st.sr_rate*100).toFixed(1)}%</b> · 加权评分 <b>${(st.sr_score*100).toFixed(2)}%</b> · ${st.sr_n.toLocaleString()} 个信号 · 近2年回测` +
       ((M().fund || M().fund_excluded !== undefined) ? '<span class="sr-note">已剔除 PE/每股收益为负</span>' : '');
+  } else if(st && st.sr5_n > 0 && st.sr5 !== null && st.sr5 !== undefined){
+    srEl.style.display = '';
+    srEl.title = `旧口径：信号后${st.sr5_horizon||5}个交易日未跌破才算成；成功 ${st.sr5_win} / 共 ${st.sr5_n}。`;
+    srEl.innerHTML = `历史成功率（信号后${st.sr5_horizon||5}日未跌破）<b>${(st.sr5*100).toFixed(1)}%</b> · ${st.sr5_n.toLocaleString()} 个信号 · 近2年回测`;
   } else {
     srEl.style.display = 'none';
     srEl.innerHTML = '';
@@ -819,8 +824,8 @@ function buildCards(){
     fe.textContent = `财务过滤剔除 ${M().fund_excluded} 只`;
   } else fe.style.display = 'none';
   // 状态筛选只在数据带 failed 字段时出现
-  document.getElementById('fStateWrap').style.display = showRate ? '' : 'none';
-  if(!showRate && F.state !== 'all'){
+  document.getElementById('fStateWrap').style.display = hasFailedData() ? '' : 'none';
+  if(!hasFailedData() && F.state !== 'all'){
     F.state = 'all';
     document.getElementById('fState').value = 'all';
   }

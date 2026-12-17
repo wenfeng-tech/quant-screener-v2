@@ -53,7 +53,7 @@ RSI_MAX_DAILY = 45.0   # 日线 RSI 上限（背离发生在偏弱区）
 RSI_MAX_WEEKLY = 55.0  # 周线 RSI 上限
 WK_LOOKBACK = 8        # 周线新低窗口（周）
 LIFT_EPS = 0.051       # 「RSI 未创新低」容忍度（吸收四舍五入持平）
-SR_HORIZON = 5         # 历史成功率固定期限（信号后交易日数）
+SR_HORIZON = 60        # 历史表现观察窗（信号后交易日数，任意天数涨过信号点）
 SR_MIN_SEP = 10        # 同股历史事件最小间隔（交易日，簇去重）
 
 
@@ -107,7 +107,12 @@ def _left_low(i: int, close: np.ndarray, k: int) -> bool:
 
 
 def _find_pair(close, rsi, swings, i2, max_rsi, min_gap, max_lookback):
-    """给定信号低点 i2，找最近的有效前低 i1；返回 i1 或 None。"""
+    """给定信号低点 i2，找最近的有效前低 i1；返回 i1 或 None。
+
+    三低修正（2026-12-17 总裁定）：一点前低、二点跌破一点成信号
+    并反弹后，三点低于一点但高于二点，不再算信号——i1 与 i2 之间
+    只要出现过低于 i2 的收盘，i2 就不是相对前低结构的新低，
+    配对作废（更早的前低同理，不再往前找）。"""
     if not (0 < rsi[i2] <= max_rsi):
         return None
     lo = max(0, i2 - max_lookback)
@@ -117,6 +122,8 @@ def _find_pair(close, rsi, swings, i2, max_rsi, min_gap, max_lookback):
         if not (0 < rsi[i1] <= max_rsi):
             continue
         if close[i2] < close[i1] and rsi[i2] >= rsi[i1] - LIFT_EPS:
+            if close[i1 + 1:i2].min() < close[i2]:
+                return None
             return i1
     return None
 
@@ -153,6 +160,13 @@ def detect_daily(df: pd.DataFrame) -> dict | None:
         right = close[i2 + 1:]
         broke = np.nonzero(right < close[i2])[0]
         failed = len(broke) > 0
+        # 五日桶成功口径（2026-12-17 总裁定）：信号后 5 个交易日内
+        # 任一收盘高于买入点（信号日收盘）1% 即成功；日龄不足 5 天
+        # 按已观察天数判，日龄 0 尚无观察日 win1=False 前端显示 —。
+        fut5 = close[i2 + 1:i2 + 6]
+        win1 = bool(len(fut5) and fut5.max() > close[i2] * 1.01)
+        gmax5 = round(float(fut5.max() / close[i2] - 1) * 100, 1) \
+            if len(fut5) else None
         last_close = close[-1]
         return {
             "d1": dates[i1].strftime("%Y-%m-%d"),
@@ -166,6 +180,8 @@ def detect_daily(df: pd.DataFrame) -> dict | None:
             "post": round((last_close / close[i2] - 1) * 100, 1),
             "last": round(float(last_close), 4),
             "failed": bool(failed),
+            "win1": win1,
+            "gmax5": gmax5,
             "fail_date": (dates[i2 + 1 + broke[0]].strftime("%Y-%m-%d")
                           if failed else ""),
         }
@@ -211,10 +227,19 @@ def historical_events(df: pd.DataFrame,
                         RSI_MAX_DAILY, MIN_GAP, MAX_LOOKBACK)
         if i1 is None:
             continue
-        win = bool(close[i2 + 1:i2 + 1 + horizon].min() >= close[i2])
+        fut = close[i2 + 1:i2 + 1 + horizon]
+        gmax = float(fut.max() / close[i2] - 1)
+        tmax = int(fut.argmax()) + 1
+        above = np.nonzero(fut > close[i2])[0]
         events.append({
             "d2": dates[i2].strftime("%Y-%m-%d"),
-            "win": win,
+            # 任意天数涨过信号点即胜；评分按涨幅与速度加权：
+            # score = 最大涨幅 / (1 + 达到最大涨幅天数/10)
+            "win": bool(len(above)),
+            "gmax": gmax,
+            "tmax": tmax,
+            "tfirst": int(above[0]) + 1 if len(above) else None,
+            "score": gmax / (1 + tmax / 10),
         })
         next_ok = i2 + min_sep
     return events

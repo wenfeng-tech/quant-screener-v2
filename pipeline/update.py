@@ -139,6 +139,9 @@ def run_market(market: str) -> dict | None:
     # 不只当前有信号的股票；口径见 signals.historical_events。
     sr_win = 0
     sr_n = 0
+    sr_score_sum = 0.0
+    sr_gmax_sum = 0.0
+    sr_tfirst_sum = 0
     sr_from = ""
     sr_to = ""
     for t, df in data.items():
@@ -151,6 +154,10 @@ def run_market(market: str) -> dict | None:
                     continue
                 sr_n += 1
                 sr_win += 1 if ev["win"] else 0
+                sr_score_sum += ev["score"]
+                sr_gmax_sum += ev["gmax"]
+                if ev["tfirst"]:
+                    sr_tfirst_sum += ev["tfirst"]
                 if not sr_from or ev["d2"] < sr_from:
                     sr_from = ev["d2"]
                 if ev["d2"] > sr_to:
@@ -180,17 +187,21 @@ def run_market(market: str) -> dict | None:
                 log.debug("[%s] %s 财务块构建异常: %s", market, t, e)
 
     out_signals.sort(key=lambda s: (s["age"], -s["lift"]))
-    # stats：历史成功率（信号后 5 个交易日未跌破才算成，只统计
-    # 已满 5 日的事件，每事件进账、同股 10 日内去重）。当前股票
-    # 池回测，有幸存者偏差。注意与 block["failed"]（行情下载
-    # 失败只数）无关。sr5 为 0-1 小数，无样本时为 None。
+    # stats：历史表现（2026-12-17 总裁定）：信号点买入，观察窗
+    # 60 个交易日内任一收盘涨过信号点记胜；加权评分按涨幅与
+    # 速度计（score = 最大涨幅/(1+达到天数/10)，取事件均值）。
+    # 只统计已满观察窗的事件，每事件进账、同股 10 日内去重。
+    # 当前股票池回测，有幸存者偏差。
     stats = {
-        "sr5": round(sr_win / sr_n, 4) if sr_n else None,
-        "sr5_n": sr_n,
-        "sr5_win": sr_win,
-        "sr5_horizon": signals.SR_HORIZON,
-        "sr5_from": sr_from,
-        "sr5_to": sr_to,
+        "sr_rate": round(sr_win / sr_n, 4) if sr_n else None,
+        "sr_n": sr_n,
+        "sr_win": sr_win,
+        "sr_score": round(sr_score_sum / sr_n, 4) if sr_n else None,
+        "sr_gmax": round(sr_gmax_sum / sr_n, 4) if sr_n else None,
+        "sr_tfirst": round(sr_tfirst_sum / sr_win, 1) if sr_win else None,
+        "sr_horizon": signals.SR_HORIZON,
+        "sr_from": sr_from,
+        "sr_to": sr_to,
     }
     block = {
         "label": MARKET_LABEL[market],
@@ -207,9 +218,11 @@ def run_market(market: str) -> dict | None:
         block["fund_excluded"] = fund_excluded
     log.info("[%s] 信号 %d 只（周线确认 %d）", market, len(out_signals),
              sum(1 for s in out_signals if s["weekly"]))
-    log.info("[%s] 历史成功率(信号后%d日未跌破) %s（%d/%d，%s~%s）",
+    log.info("[%s] 历史表现(信号后%d日涨过信号点) 胜率 %s 加权评分 %s"
+             "（%d/%d，%s~%s）",
              market, signals.SR_HORIZON,
-             f"{stats['sr5'] * 100:.1f}%" if sr_n else "无样本",
+             f"{stats['sr_rate'] * 100:.1f}%" if sr_n else "无样本",
+             f"{stats['sr_score'] * 100:.2f}%" if sr_n else "-",
              sr_win, sr_n, sr_from, sr_to)
     return block
 
