@@ -437,13 +437,40 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
 .news-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:10px}
 .news-tabs button{border:0;background:none;padding:7px 12px;font-size:13.5px;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent}
 .news-tabs button.on{color:var(--txt);font-weight:600;border-bottom-color:var(--blue)}
+
+/* ===== v2.2 字号体系（六级）与全局布局 =====
+   大标题26 / 板块标题18 / 卡片标题15 / 正文14 / 辅助12.5 / 脚注11
+   数字：大数字24 / 表格13等宽。间距4的倍数，卡片圆角12内边距16。 */
+body{font-size:14px;line-height:1.6}
+.rep-head h1{font-size:26px;line-height:1.3}
+.home-hero h1{font-size:26px;line-height:1.3}
+.rep-title{font-size:15px;line-height:1.3}
+.side-h{font-size:15px}
+.rep-text{font-size:14px;line-height:1.6}
+.rep-byline .bn{font-size:14px}
+.rep-byline .bt,.rep-foot,.idx-ohlc,.sr5 .sr-note{font-size:11px}
+.sec-dim,.side-note,.mkt-status,.news-item .nd{font-size:12.5px}
+.idx-card .iv{font-size:24px}
+.idx-card .in{font-size:14px}
+.idx-card .ic{font-size:12.5px}
+#tbl{font-size:13px;font-variant-numeric:tabular-nums}
+.rep-card{border-radius:12px;padding:16px}
+.idx-card,.macro-card{border-radius:12px;padding:16px}
+.rep-grid,.idx-grid,.macro-grid,.home-cols{gap:12px}
+.top-search{padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--txt);font-size:13px;width:170px;outline:none}
+.top-search:focus{border-color:var(--blue)}
+@media (max-width:1023px){.top-search{display:none}}
+.tool-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tool-row button{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:9px;padding:8px 16px;font-size:14px;cursor:pointer}
+.rule-list{margin:0;padding-left:18px}
+.rule-list li{font-size:14px;line-height:1.7;color:var(--sub)}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <button class="hbg" id="hbg" aria-label="菜单"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v2.1</small></span></div>
+  <div class="logo"><span class="lg-ico">Q</span><span class="lg-t"><b>Quant</b>Screener<small>量化选股 · v2.2</small></span></div>
   <nav class="nav" id="mainNav">
     <div class="nvi on" data-nav="首页">首页</div>
     <div class="nvi" data-nav="筛选">筛选</div>
@@ -452,6 +479,7 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
     <div class="nvi" data-nav="策略">策略</div>
     <div class="nvi" data-nav="我的">我的</div>
   </nav>
+  <input class="top-search" id="topQ" placeholder="搜代码 / 名称">
   <div class="tacts">
     <span class="pill"><span class="dot"></span>数据更新 <span id="topDate"></span></span>
     <button class="tbtn" id="btnRefresh" title="刷新数据（拉取主站最新）"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
@@ -467,7 +495,6 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
     <div class="nvi" data-nav="筛选">筛选</div>
   <div class="nvi" data-nav="行情">行情</div>
   <div class="nvi" data-nav="研究">研究</div>
-  <div class="nvi" data-nav="策略">策略</div>
   <div class="nvi" data-nav="我的">我的</div>
 </div>
 
@@ -488,7 +515,6 @@ td.starc{width:30px;padding-left:8px;padding-right:0}
       <div class="ages" id="cards"></div>
       <div class="sr5" id="sr5" style="display:none"></div>
       <div class="fund-excl" id="fundExcl" style="display:none"></div>
-      <div class="brief-card" id="briefCard" style="display:none"></div>
     </div>
 
     <div class="side-sec watch-info" id="watchInfo" style="display:none">
@@ -876,12 +902,6 @@ function byline(a){
 }
 function renderReport(){
   const rep = D.report;
-  const brief = document.getElementById('briefCard');
-  if(rep && rep.headline && rep.headline.length){
-    brief.style.display='';
-    brief.innerHTML = `<div class="bh">今日简报 · QS 研究部</div>${escHtml(rep.headline.join(''))}<div style="color:var(--blue);margin-top:3px">查看完整报告 ›</div>`;
-    brief.onclick = ()=>showReport(true);
-  } else brief.style.display='none';
   const el = document.getElementById('reportView');
   if(!rep || !rep.markets){ el.innerHTML='<div class="rep-head"><h1>量化报告</h1><div class="rt">报告随下一轮数据更新自动生成。</div></div>'; return; }
   const pct = v => v===null||v===undefined?'—':(v*100).toFixed(1)+'%';
@@ -890,7 +910,7 @@ function renderReport(){
   const card = (key,title,body,wide)=>`<div class="rep-card${wide?' wide':''}">${byline(rep.authors&&rep.authors[key])}<div class="rep-title">${title}</div>${body}</div>`;
   const perMkt = fn => mkts.map(m=>`<div class="rep-mkt">${rep.markets[m].label} · 截止 ${rep.markets[m].cutoff||'—'}</div>${fn(rep.markets[m],m)}`).join('');
   let html = `<div class="rep-head"><h1>量化报告</h1>
-    <div class="rt">QS 研究部自动生成 · ${escHtml(rep.generated_at||'')} · 每 8 小时随数据更新刷新 · 分市场 / 板块 / 类型 / 个股</div></div>
+    <div class="rt">QS 研究部自动生成 · ${escHtml(rep.generated_at||'')} · 每 8 小时随数据更新刷新 · 分市场 / 板块 / 类型 / 个股 · <a href="#" onclick="showView('策略');return false" style="color:var(--blue)">策略评级与规则 ›</a></div></div>
     <div class="rep-grid">`;
   html += card('overview','市场总览', perMkt(r=>
     `<div class="rep-text">${escHtml((r.commentary||{}).overview||'')}</div>
@@ -920,6 +940,15 @@ function renderReport(){
       <div class="rep-mkt">信号后五日最大涨幅</div>${hl(r.top_gmax5||[],x=>`+${x.gmax5}% · 日龄 ${x.age}`)}
       <div class="rep-mkt">估值最低（PE-TTM）</div>${hl(r.low_pe||[],x=>`PE ${x.pe_ttm.toFixed(1)} · 日龄 ${x.age}`)}`;
   }), true);
+  const news=D.news||[];
+  if(news.length){
+    html += `<div class="rep-head" style="margin-top:20px"><h1 style="font-size:18px">资讯流</h1>
+      <div class="rt">虚拟编辑部自动发稿 · ${escHtml(news[0].time||'')}</div></div>
+      <div style="max-width:1180px;margin:0 auto">`+
+      news.map(n=>`<div class="news-item"><div class="nt">${escHtml(n.title)}</div>
+        <div class="nd">${escHtml(n.desk)} · ${escHtml(n.cat||'')} · ${escHtml(n.time||'')}</div>
+        <div class="rep-text">${escHtml(n.body)}</div></div>`).join('')+'</div>';
+  }
   html += `</div><div class="rep-foot">署名编辑与机构为虚拟角色，报告内容由管道数据自动生成，每 8 小时刷新。历史评分是当前股票池回测，含幸存者偏差；最大涨幅为事后高点，不构成投资建议。</div>`;
   el.innerHTML = html;
   el.querySelectorAll('.hl-row').forEach(row=>{
@@ -1059,21 +1088,14 @@ function renderMarket(){
   const cls=v=>v>=0?'up':'dn';
   let html=`<div class="rep-head"><h1>行情</h1><div class="rt">QS 宏观组 · 顾衡 · 股指 / 商品 / 汇率 / 债券 / 加密 · 随数据每 8 小时刷新</div></div>`;
   if(macro.length){
-    html+='<div class="macro-grid">'+macro.map(x=>`<div class="macro-card">
+    const seen=new Set(); const uniq=macro.filter(x=>{const k=x.ticker; if(seen.has(k))return false; seen.add(k); return true;});
+    html+='<div class="macro-grid">'+uniq.map(x=>`<div class="macro-card">
       <div class="mg">${escHtml(x.group)} · ${escHtml(x.date)}</div>
       <div class="mn">${escHtml(x.name)}</div>
       <div class="mv">${x.last.toLocaleString(undefined,{maximumFractionDigits:2})}</div>
       <div class="mc"><span class="${cls(x.chg1)}">日 ${pct(x.chg1)}</span> · <span class="${cls(x.chg5)}">五日 ${pct(x.chg5)}</span></div>
       ${sparkSVG(x.spark)}</div>`).join('')+'</div>';
   } else html+='<div class="rep-head"><div class="rt">宏观行情随下一轮数据更新生成。</div></div>';
-  if(news.length){
-    html+=`<div class="rep-head" style="margin-top:18px"><h1 style="font-size:17px">资讯流</h1>
-      <div class="rt">虚拟编辑部自动发稿 · ${escHtml(news[0].time||'')}</div></div>
-      <div style="max-width:1180px;margin:0 auto">`+
-      news.map(n=>`<div class="news-item"><div class="nt">${escHtml(n.title)}</div>
-        <div class="nd">${escHtml(n.desk)} · ${escHtml(n.time||'')}</div>
-        <div class="rep-text">${escHtml(n.body)}</div></div>`).join('')+'</div>';
-  }
   el.innerHTML=html;
 }
 function renderStrategy(){
@@ -1089,6 +1111,19 @@ function renderStrategy(){
       <div class="gauge"><i style="width:${r.points}%"></i></div>
       <div class="rep-text">${escHtml(r.commentary)}</div></div>`;
   }
+  html+=`<div class="rep-card"><div class="rep-title">信号定义</div><ul class="rule-list">
+    <li>RSI(14) 底背离：价格创出新低、RSI 未创新低，前低为分形确认低点，间隔 5–60 个交易日，两侧 RSI ≤45。</li>
+    <li>三低修正：前低与信号日之间出现过更低收盘的配对作废，不算信号。</li>
+    <li>周线确认：周线同规则背离且之后未跌破，两侧周 RSI ≤55。</li>
+    <li>失败信号保留并标「已跌破」，不剔除。</li></ul></div>
+    <div class="rep-card"><div class="rep-title">财务过滤</div><ul class="rule-list">
+    <li>剔除 PE 或每股收益为负：EPS(TTM)、最近财年 EPS、预测 EPS 任一为负或关键数据缺失即剔除。</li>
+    <li>历史事件按信号日当时已披露 EPS 过滤，不用今天的财务数据看过去。</li></ul></div>
+    <div class="rep-card"><div class="rep-title">成功率与评分口径</div><ul class="rule-list">
+    <li>五日桶成功率：信号后 5 个交易日内任一收盘高于买入点 1% 即成功。</li>
+    <li>历史胜率：60 个交易日内任一收盘涨过信号点的事件占比。</li>
+    <li>加权评分 = 最大涨幅 ÷（1＋达到最大涨幅天数÷10）的事件均值，涨得越快、涨幅越大分越高。</li>
+    <li>当前股票池回测，含幸存者偏差；最大涨幅为事后高点，不是可落袋收益。</li></ul></div>`;
   html+=`</div><div class="rep-foot">姿态分 = 信号广度（35）+ 周线确认占比（25）+ 历史加权评分（25）+ 未跌破占比（15）。虚拟 CIO 评级，不构成投资建议。</div>`;
   el.innerHTML=html;
 }
@@ -1111,8 +1146,16 @@ function renderMy(){
         <span><span class="ht">${escHtml(r.ticker)}</span> ${escHtml(r.name||'')} · ${r.market==='HK'?'港股':'美股'}</span>
         <span>${r.age===null||r.age===undefined?'当前无信号':`日龄 ${r.age} · 抬升 ${r.lift}${r.weekly?' · 周线确认':''}${r.failed?' · 已跌破':''}${r.win1?' · 已涨超1%':''}`}</span></div>`).join('')+'</div>';
   }
+  html+=`<div class="rep-card wide"><div class="rep-title">工具与关于</div>
+    <div class="rep-text">版本 v2.2 · 数据更新 ${escHtml(D.generated_at||'—')} · 美股截止 ${(D.markets.US||{}).cutoff||'—'} · 港股截止 ${(D.markets.HK||{}).cutoff||'—'}</div>
+    <div class="tool-row"><button id="myRefresh">刷新数据</button>
+    <button id="myExport">导出筛选结果 CSV</button>
+    <button id="myTheme">切换主题</button></div></div>`;
   html+='</div>';
   el.innerHTML=html;
+  document.getElementById('myRefresh').onclick=()=>document.getElementById('btnRefresh').click();
+  document.getElementById('myExport').onclick=()=>document.getElementById('btnExport').click();
+  document.getElementById('myTheme').onclick=()=>document.getElementById('btnTheme').click();
   el.querySelectorAll('.hl-row').forEach(row=>{
     row.onclick=()=>{
       showView('筛选');
@@ -1125,7 +1168,18 @@ function renderMy(){
 document.querySelectorAll('.nvi').forEach(n=>{
   n.addEventListener('click',()=>showView(n.dataset.nav));
 });
+function globalSearch(qRaw){
+  const q=(qRaw||'').trim().toUpperCase();
+  if(!q) return;
+  for(const m of ['US','HK']){
+    const sig=((D.markets[m]||{}).signals||[]).find(x=>x.ticker.toUpperCase()===q||x.ticker.toUpperCase()===q+'.HK'||(x.name||'').toUpperCase().includes(q));
+    if(sig){ showView('筛选'); setMarket(m); curAge=sig.age; buildCards(); render(); showChart(sig.ticker); return; }
+  }
+  toast('当前信号池里没有 '+q+'（只搜有信号的股票）');
+}
+document.getElementById('topQ').addEventListener('keydown',e=>{if(e.key==='Enter')globalSearch(e.target.value);});
 function showView(name){
+  try{localStorage.setItem('qs-view',name);}catch(e){}
   const map={'首页':'homeView','研究':'reportView','行情':'marketView','策略':'strategyView','我的':'myView'};
   for(const k in map) document.getElementById(map[k]).style.display = k===name?'':'none';
   document.querySelector('.body').style.display = name==='筛选'?'':'none';
@@ -1177,17 +1231,7 @@ function buildCards(){
     let extra = '';
     if(usSt && hkSt && usSt.sr_score!==undefined && hkSt.sr_score!==undefined)
       extra += `<span class="sr-note">评分对比 美股 <b>${pct2(usSt.sr_score)}</b> · 港股 <b>${pct2(hkSt.sr_score)}</b></span>`;
-    const sub = st.sr_sub;
-    if(sub && sub.weekly && sub.nowk)
-      extra += `<span class="sr-note">周线确认评分 <b>${pct2(sub.weekly.score)}</b>（${sub.weekly.n}）· 未确认 <b>${pct2(sub.nowk.score)}</b>（${sub.nowk.n}）</span>` +
-        `<span class="sr-note">RSI抬升 &lt;5 <b>${pct2(sub.lift_lo.score)}</b> · 5–10 <b>${pct2(sub.lift_mid.score)}</b> · ≥10 <b>${pct2(sub.lift_hi.score)}</b></span>`;
-    if(st.sr_months && st.sr_months.length > 1){
-      const mx = Math.max(...st.sr_months.map(x=>x.score), 0.0001);
-      extra += `<span class="sr-note">近12个事件月评分走势（${st.sr_months[0].m} ~ ${st.sr_months[st.sr_months.length-1].m}）</span>` +
-        '<span class="sr-months">' + st.sr_months.map(x=>
-          `<i style="height:${Math.max(6,Math.round(x.score/mx*100))}%" title="${x.m} 评分 ${pct2(x.score)} · ${x.n} 个事件"></i>`).join('') + '</span>';
-    }
-    srEl.innerHTML = `历史表现（信号后${st.sr_horizon||60}日）胜率 <b>${(st.sr_rate*100).toFixed(1)}%</b> · 加权评分 <b>${(st.sr_score*100).toFixed(2)}%</b> · ${st.sr_n.toLocaleString()} 个信号 · 近2年回测` + extra +
+    srEl.innerHTML = `历史表现（信号后${st.sr_horizon||60}日）胜率 <b>${(st.sr_rate*100).toFixed(1)}%</b> · 加权评分 <b>${(st.sr_score*100).toFixed(2)}%</b> · ${st.sr_n.toLocaleString()} 个信号 · 近2年回测` + extra + '<span class="sr-note">子集评分与月度走势见研究页</span>' +
       ((M().fund || M().fund_excluded !== undefined) ? '<span class="sr-note">已剔除 PE/每股收益为负</span>' : '');
   } else if(st && st.sr5_n > 0 && st.sr5 !== null && st.sr5 !== undefined){
     srEl.style.display = '';
@@ -1658,6 +1702,7 @@ function ma(arr, n){
 }
 
 function showChart(t){
+  try{localStorage.setItem('qs-stock',JSON.stringify({m:curM,t:t}));}catch(e){}
   const md = M();
   const s = md.signals.find(x=>x.ticker===t);
   const se = md.series[t];
@@ -1773,7 +1818,18 @@ loadData(function(data, source){
   D = data || {markets:{}};
   if(!D.markets.US && D.markets.HK) curM = 'HK';
   setMarket(curM);
-  showView(location.hash ? '筛选' : '首页');
+  let savedView='首页';
+  try{savedView=localStorage.getItem('qs-view')||'首页';}catch(e){}
+  showView(location.hash ? '筛选' : savedView);
+  if(!location.hash && savedView==='筛选'){
+    try{
+      const sv=JSON.parse(localStorage.getItem('qs-stock')||'null');
+      if(sv && D.markets[sv.m]){
+        const sig=(D.markets[sv.m].signals||[]).find(x=>x.ticker===sv.t);
+        if(sig){ setMarket(sv.m); curAge=sig.age; buildCards(); render(); showChart(sv.t); }
+      }
+    }catch(e){}
+  }
   if(source === 'local') toast('主站数据拉取失败，已用包内快照（截止 ' + (M().cutoff || '') + '）');
   if(source === 'none') toast('数据加载失败，请检查网络后点刷新');
   // hash 深链: #TICKER 或 #HK.0700 / #US.AAPL
