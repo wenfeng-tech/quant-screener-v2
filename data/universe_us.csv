@@ -8,9 +8,9 @@ GOOGL,Alphabet Class A,NASDAQ
 META,Meta Platforms Class A,NASDAQ
 GOOG,Alphabet Class C,NASDAQ
 TSLA,Tesla Inc,NASDAQ
-LLY,Eli Lilly,NYSE
 BRK-B,Berkshire Hathaway Inc Class B,NYSE
-MU,Micron Technology,NASDAQ
+LLY,Eli Lilly,NYSE
+MU,Micron Technology Inc,NASDAQ
 AMD,Advanced Micro Devices,NASDAQ
 JPM,Jpmorgan Chase & Co,NYSE
 V,Visa Class A,NYSE
@@ -18,129 +18,129 @@ XOM,Exxonmobil Holdings Corp,NYSE
 JNJ,Johnson & Johnson,NYSE
 WMT,Walmart,NASDAQ
 MA,Mastercard Class A,NYSE
-ABBV,Abbvie,NYSE
 CSCO,Cisco Systems Inc,NASDAQ
+ABBV,Abbvie,NYSE
 COST,Costco Wholesale Corp,NASDAQ
-SPCX,Space Exploration Technologies Cor,NASDAQ
 PLTR,Palantir Technologies Class A,NASDAQ
+SPCX,Space Exploration Technologies Cor,NASDAQ
 PG,Procter & Gamble,NYSE
 PANW,Palo Alto Networks,NASDAQ
-KO,Coca-Cola,NYSE
 CVX,Chevron,NYSE
+KO,Coca-Cola,NYSE
 GE,Ge Aerospace,NYSE
 MRK,Merck & Co,NYSE
-HD,Home Depot,NYSE
+HD,Home Depot Inc,NYSE
 UNH,Unitedhealth Group,NYSE
 BAC,Bank Of America,NYSE
 PM,Philip Morris International,NYSE
+TXN,Texas Instrument,NASDAQ
 INTC,Intel Corporation,NASDAQ
 RTX,Rtx,NYSE
 TMO,Thermo Fisher Scientific,NYSE
-TXN,Texas Instrument,NASDAQ
-CAT,Caterpillar Inc,NYSE
 AMAT,Applied Material,NASDAQ
 IBM,International Business Machines Co,NYSE
+CAT,Caterpillar Inc,NYSE
 AMGN,Amgen,NASDAQ
-LRCX,Lam Research,NASDAQ
-NFLX,Netflix,NASDAQ
 CRWD,Crowdstrike Holdings Class A,NASDAQ
+NFLX,Netflix,NASDAQ
+LRCX,Lam Research,NASDAQ
 WFC,Wells Fargo,NYSE
-GS,Goldman Sachs Group,NYSE
 ANET,Arista Networks,NYSE
+GS,Goldman Sachs Group,NYSE
 LIN,Linde Plc,NASDAQ
-ORCL,Oracle,NYSE
 DIS,Walt Disney,NYSE
+ORCL,Oracle,NYSE
 GEV,Ge Vernova,NYSE
 VZ,Verizon Communications Inc,NYSE
-SHOP,Shopify Subordinate Voting Class A,NASDAQ
 MCD,Mcdonalds Corp,NYSE
+SHOP,Shopify Subordinate Voting Class A,NASDAQ
 KLAC,Kla,NASDAQ
 GILD,Gilead Sciences,NASDAQ
 APH,Amphenol Corp Class A,NYSE
+PEP,Pepsico,NASDAQ
 MS,Morgan Stanley,NYSE
 WELL,Welltower,NYSE
-PEP,Pepsico,NASDAQ
+C,Citigroup,NYSE
 ABT,Abbott Laboratories,NYSE
 QCOM,Qualcomm,NASDAQ
-C,Citigroup,NYSE
 ADI,Analog Devices,NASDAQ
 NEE,Nextera Energy,NYSE
 BLK,Blackrock,NYSE
 UNP,Union Pacific,NYSE
 AXP,American Express,NYSE
-MRVL,Marvell Technology,NASDAQ
-TJX,Tjx,NYSE
 COP,Conocophillips,NYSE
-DE,Deere,NYSE
-SCHW,Charles Schwab,NYSE
+TJX,Tjx,NYSE
 T,At&T,NYSE
-PFE,Pfizer,NYSE
-DHR,Danaher,NYSE
-WDC,Western Digital,NASDAQ
-ISRG,Intuitive Surgical,NASDAQ
+DE,Deere,NYSE
+MRVL,Marvell Technology,NASDAQ
 ANT,Anthropic Class A,NASDAQ
+SCHW,Charles Schwab,NYSE
+DHR,Danaher,NYSE
+PFE,Pfizer,NYSE
+ISRG,Intuitive Surgical,NASDAQ
+WDC,Western Digital,NASDAQ
 VRTX,Vertex Pharmaceuticals,NASDAQ
-PGR,Progressive,NYSE
 SPGI,S&P Global,NYSE
-ETN,Eaton Plc,NYSE
-CRM,Salesforce,NYSE
-MO,Altria Group,NYSE
+PGR,Progressive,NYSE
 ACN,Accenture Plc Class A,NYSE
-CB,Chubb,NYSE
-PLD,Prologis Reit,NYSE
-ADP,Automatic Data Processing,NASDAQ
-LOW,Lowes Companies Inc,NYSE
+ETN,Eaton Plc,NYSE
+MO,Altria Group,NYSE
+CRM,Salesforce,NYSE
 MCK,Mckesson Corp,NYSE
-MDT,Medtronic Plc,NYSE
+ADP,Automatic Data Processing,NASDAQ
+CB,Chubb,NYSE
+LOW,Lowes Companies Inc,NYSE
 LMT,Lockheed Martin,NYSE
+PLD,Prologis Reit,NYSE
 NET,Cloudflare Class A,NYSE
-PH,Parker-Hannifin,NYSE
 SBUX,Starbucks,NASDAQ
 BA,Boeing,NYSE
+MDT,Medtronic Plc,NYSE
+PH,Parker-Hannifin Corp,NYSE
+APP,Applovin Corp Class A,NASDAQ
 UBER,Uber Technologies,NYSE
+FTNT,Fortinet,NASDAQ
 BKNG,Booking Holdings,NASDAQ
 BMY,Bristol Myers Squibb,NYSE
 CME,Cme Group Class A,NASDAQ
 NEM,Newmont,NYSE
-FTNT,Fortinet,NASDAQ
-SNDK,Sandisk,NASDAQ
-APP,Applovin Class A,NASDAQ
 SO,Southern,NYSE
 EQIX,Equinix Reit,NASDAQ
 DELL,Dell Technologies Inc Class C,NYSE
+SNDK,Sandisk,NASDAQ
 REGN,Regeneron Pharmaceuticals,NASDAQ
-SYK,Stryker,NYSE
 CVS,Cvs Health,NYSE
 COF,Capital One Financial Corp,NYSE
-MPC,Marathon Petroleum,NYSE
-MRSH,Marsh,NYSE
 SNOW,Snowflake,NYSE
-DUK,Duke Energy Corp,NYSE
-PWR,Quanta Services Inc,NYSE
-ICE,Intercontinental Exchange Inc,NYSE
+MPC,Marathon Petroleum,NYSE
+SYK,Stryker,NYSE
 VLO,Valero Energy Corp,NYSE
-HWM,Howmet Aerospace,NYSE
-BNY,Bank Of New York Mellon Corp,NYSE
+MRSH,Marsh Inc,NYSE
+ICE,Intercontinental Exchange Inc,NYSE
+PWR,Quanta Services Inc,NYSE
+DUK,Duke Energy Corp,NYSE
 MMM,3M,NYSE
 PSX,Phillips 66,NYSE
-GD,General Dynamics,NYSE
+HWM,Howmet Aerospace,NYSE
+BNY,Bank Of New York Mellon Corp,NYSE
 SPOT,Spotify Technology,NYSE
-MSI,Motorola Solutions,NYSE
-AMT,American Tower Reit,NYSE
 CMCSA,Comcast Class A,NASDAQ
+GD,General Dynamics,NYSE
+AMT,American Tower Reit,NYSE
+MSI,Motorola Solutions,NYSE
 EMR,Emerson Electric,NYSE
-CDNS,Cadence Design Systems,NASDAQ
-GLW,Corning,NYSE
 SNPS,Synopsys,NASDAQ
-MRNA,Moderna,NASDAQ
-WM,Waste Management,NYSE
 CSX,Csx,NASDAQ
-TT,Trane Technologies Plc,NYSE
+CDNS,Cadence Design Systems,NASDAQ
+WM,Waste Management,NYSE
+GLW,Corning,NYSE
 WMB,Williams,NYSE
+MRNA,Moderna,NASDAQ
+TT,Trane Technologies Plc,NYSE
 MAR,Marriott International Class A,NASDAQ
-JCI,Johnson Controls International Plc,NYSE
 CEG,Constellation Energy Corp,NASDAQ
 BX,Blackstone,NYSE
+JCI,Johnson Controls International Plc,NYSE
 UPS,United Parcel Service Inc Class B,NYSE
 USB,Us Bancorp,NYSE
 NOW,Servicenow,NYSE
@@ -148,868 +148,867 @@ ELV,Elevance Health,NYSE
 MDLZ,Mondelez International Class A,NASDAQ
 ADBE,Adobe Inc,NASDAQ
 PNC,Pnc Financial Services Group,NYSE
+TMUS,T Mobile Us Inc,NASDAQ
 ITW,Illinois Tool Inc,NYSE
-HLT,Hilton Worldwide Holdings,NASDAQ
-TRV,Travelers Companies,NYSE
-CTAS,Cintas,NASDAQ
+RCL,Royal Caribbean Group,NYSE
 SHW,Sherwin Williams,NYSE
+TRV,Travelers Companies,NYSE
+HLT,Hilton Worldwide Holdings,NASDAQ
+CTAS,Cintas,NASDAQ
 ABNB,Airbnb Class A,NASDAQ
 CL,Colgate-Palmolive,NYSE
-TMUS,T Mobile Us Inc,NASDAQ
-ECL,Ecolab,NYSE
 TGT,Target Corp,NYSE
-RCL,Royal Caribbean Group,NYSE
+ECL,Ecolab,NYSE
 NOC,Northrop Grumman Corp,NYSE
 EOG,Eog Resources,NYSE
 VRT,Vertiv Holdings Class A,NYSE
-MPWR,Monolithic Power Systems,NASDAQ
 FCX,Freeport Mcmoran Inc,NYSE
-INTU,Intuit,NASDAQ
-SPG,Simon Property Group Reit Inc,NYSE
-NSC,Norfolk Southern Corp,NYSE
 HON,Honeywell International Inc,NASDAQ
-AJG,Arthur J Gallagher,NYSE
+MPWR,Monolithic Power Systems,NASDAQ
+INTU,Intuit,NASDAQ
+NSC,Norfolk Southern Corp,NYSE
 GM,General Motors,NASDAQ
-ORLY,Oreilly Automotive Inc,NASDAQ
+AJG,Arthur J Gallagher,NYSE
+SPG,Simon Property Group Reit Inc,NYSE
 MCO,Moodys Corp,NYSE
 TDG,Transdigm Group,NYSE
+ORLY,Oreilly Automotive Inc,NASDAQ
 HCA,Hca Healthcare,NYSE
+URI,United Rentals,NYSE
 AEP,American Electric Power Inc,NASDAQ
 DDOG,Datadog Inc Class A,NASDAQ
 CI,Cigna,NYSE
-URI,United Rentals,NYSE
-BSX,Boston Scientific Corp,NYSE
 AON,Aon Plc Class A,NYSE
-DLR,Digital Realty Trust Reit,NYSE
-FDX,Fedex Corp,NYSE
-COR,Cencora,NYSE
 SLB,Slb,NYSE
-DASH,Doordash Class A,NASDAQ
-APD,Air Products And Chemicals,NYSE
+BSX,Boston Scientific Corp,NYSE
+DLR,Digital Realty Trust Reit,NYSE
 TRGP,Targa Resources,NYSE
-LITE,Lumentum Holdings,NASDAQ
+COR,Cencora,NYSE
+FDX,Fedex Corp,NYSE
+DASH,Doordash Class A,NASDAQ
 ALL,Allstate,NYSE
-LNG,Cheniere Energy,NYSE
-ROST,Ross Stores,NASDAQ
-KMB,Kimberly Clark,NASDAQ
 HPE,Hewlett Packard Enterprise,NYSE
-KMI,Kinder Morgan,NYSE
+APD,Air Products And Chemicals,NYSE
 KKR,Kkr And Co Inc,NYSE
+KMI,Kinder Morgan,NYSE
+ROST,Ross Stores,NASDAQ
+LNG,Cheniere Energy,NYSE
+KMB,Kimberly Clark,NASDAQ
+GWW,Ww Grainger Inc,NYSE
+LITE,Lumentum Holdings,NASDAQ
 CAH,Cardinal Health,NYSE
 MNST,Monster Beverage,NASDAQ
-GWW,Ww Grainger Inc,NYSE
 EW,Edwards Lifesciences,NYSE
-CMI,Cummins Inc,NYSE
 FAST,Fastenal,NASDAQ
+CMI,Cummins,NYSE
 BE,Bloom Energy Class A,NYSE
-CRH,Crh Public Limited Plc,NYSE
-D,Dominion Energy,NYSE
-KEYS,Keysight Technologies,NYSE
-BDX,Becton Dickinson,NYSE
 NUE,Nucor,NYSE
-IDXX,Idexx Laboratories,NASDAQ
+D,Dominion Energy,NYSE
+CRH,Crh Public Limited Plc,NYSE
+KEYS,Keysight Technologies,NYSE
 OKE,Oneok,NYSE
+BDX,Becton Dickinson,NYSE
+IDXX,Idexx Laboratories,NASDAQ
 HOOD,Robinhood Markets Class A,NASDAQ
-O,Realty Income Reit,NYSE
-PSA,Public Storage Reit,NYSE
-AME,Ametek,NYSE
 COHR,Coherent,NYSE
-HONA,Honeywell Aerospace Inc,NASDAQ
 CVNA,Carvana Class A,NYSE
-A,Agilent Technologies,NYSE
+O,Realty Income Reit,NYSE
+AME,Ametek,NYSE
+PSA,Public Storage Reit,NYSE
+HONA,Honeywell Aerospace Inc,NASDAQ
 PCAR,Paccar Inc,NASDAQ
-SRE,Sempra,NYSE
+A,Agilent Technologies,NYSE
 HUM,Humana,NYSE
-VMRK,Vivmark Residential,NYSE
-AFL,Aflac Inc,NYSE
+SRE,Sempra,NYSE
 TFC,Truist Financial,NYSE
-XEL,Xcel Energy,NASDAQ
+AFL,Aflac Inc,NYSE
+VMRK,Vivmark Residential,NYSE
 DAL,Delta Air Lines,NYSE
-ETR,Entergy Corp,NYSE
-APO,Apollo Global Management,NYSE
+XEL,Xcel Energy,NASDAQ
 NDAQ,Nasdaq Inc,NASDAQ
 LHX,L3Harris Technologies,NYSE
-AZO,Autozone,NYSE
+APO,Apollo Global Management,NYSE
+ETR,Entergy,NYSE
 RSG,Republic Services,NYSE
+AZO,Autozone,NYSE
 WAB,Westinghouse Air Brake Technologie,NYSE
-WAT,Waters Corp,NYSE
 VTR,Ventas Reit,NYSE
 MET,Metlife,NYSE
-ADSK,Autodesk,NASDAQ
-FERG,Ferguson Enterprises,NYSE
+WAT,Waters Corp,NYSE
 BKR,Baker Hughes Class A,NASDAQ
-VYLR,Vylor,NYSE
 VST,Vistra,NYSE
-RBLX,Roblox Class A,NYSE
+ADSK,Autodesk,NASDAQ
 F,Ford Motor Co,NYSE
-EXC,Exelon Corp,NASDAQ
-GRMN,Garmin,NYSE
 PYPL,Paypal Holdings,NASDAQ
-YUM,Yum Brands,NYSE
-NTRA,Natera,NASDAQ
-KDP,Keurig Dr Pepper Inc,NASDAQ
-TEVA,Teva Pharmaceutical Industries,NYSE
-ROP,Roper Technologies,NASDAQ
-IQV,Iqvia Holdings Inc,NYSE
-NU,Nu Holdings Class A,NYSE
-BIIB,Biogen,NASDAQ
+FERG,Ferguson Enterprises,NYSE
+RBLX,Roblox Class A,NYSE
+GRMN,Garmin,NYSE
+EXC,Exelon,NASDAQ
 CMG,Chipotle Mexican Grill,NYSE
-MSCI,Msci,NYSE
-ROK,Rockwell Automation,NYSE
+KDP,Keurig Dr Pepper Inc,NASDAQ
+YUM,Yum Brands,NYSE
+VYLR,Vylor,NYSE
+ROP,Roper Technologies,NASDAQ
+TEVA,Teva Pharmaceutical Industries,NYSE
+NU,Nu Holdings Class A,NYSE
 DVN,Devon Energy,NYSE
+BIIB,Biogen,NASDAQ
+ROK,Rockwell Automation,NYSE
+IQV,Iqvia Holdings Inc,NYSE
+MSCI,Msci,NYSE
+NTRA,Natera,NASDAQ
 ED,Consolidated Edison,NYSE
-CIEN,Ciena,NYSE
+P,Everpure Inc Class A,NYSE
+FITB,Fifth Third Bancorp,NYSE
 FIX,Comfort Systems Usa,NYSE
 WCN,Waste Connections,NYSE
-FITB,Fifth Third Bancorp,NYSE
-AMP,Ameriprise Finance Inc,NYSE
+CIEN,Ciena,NYSE
+AMP,Ameriprise Finance,NYSE
 STT,State Street,NYSE
-NKE,Nike Class B,NYSE
-TER,Teradyne,NASDAQ
-P,Everpure Inc Class A,NYSE
-EBAY,Ebay,NASDAQ
 VEEV,Veeva Systems Class A,NYSE
-AIG,American International Group,NYSE
-AU,Anglogold Ashanti Plc,NYSE
-CBRE,Cbre Group Class A,NYSE
+EBAY,Ebay,NASDAQ
 NTAP,Netapp Inc,NASDAQ
-WEC,Wec Energy Group,NYSE
-XYZ,Block Class A,NYSE
-CBOE,Cboe Global Markets,Cboe BZX
-CARR,Carrier Global,NYSE
-TTWO,Take Two Interactive Software,NASDAQ
-ALAB,Astera Labs,NASDAQ
-CCI,Crown Castle,NYSE
-INSM,Insmed,NASDAQ
-SYY,Sysco Holdings Corp,NYSE
 CCL,Carnival Corp Ltd,NYSE
-PEG,Public Service Enterprise Group,NYSE
+AIG,American International Group,NYSE
+SYY,Sysco Holdings,NYSE
+TTWO,Take Two Interactive Software,NASDAQ
+TER,Teradyne Inc,NASDAQ
+CBOE,Cboe Global Markets,Cboe BZX
+CBRE,Cbre Group Class A,NYSE
+CCI,Crown Castle,NYSE
+WEC,Wec Energy Group,NYSE
+ALAB,Astera Labs,NASDAQ
+XYZ,Block Class A,NYSE
+AU,Anglogold Ashanti Plc,NYSE
+CARR,Carrier Global,NYSE
+NKE,Nike Inc Class B,NYSE
+INSM,Insmed,NASDAQ
 KR,Kroger,NYSE
-PRU,Prudential Financial Inc,NYSE
-OXY,Occidental Petroleum,NYSE
-VMC,Vulcan Materials,NYSE
-FANG,Diamondback Energy,NASDAQ
-IBKR,Interactive Brokers Group Inc Clas,NASDAQ
 OKTA,Okta Class A,NASDAQ
+PEG,Public Service Enterprise Group,NYSE
+FANG,Diamondback Energy,NASDAQ
+OXY,Occidental Petroleum,NYSE
+PRU,Prudential Financial Inc,NYSE
+IBKR,Interactive Brokers Group Inc Clas,NASDAQ
+RKLB,Rocket Lab Corp,NASDAQ
+VMC,Vulcan Materials,NYSE
 ILMN,Illumina,NASDAQ
 GEHC,Ge Healthcare Technologies,NASDAQ
 PAYX,Paychex,NASDAQ
-RVMD,Revolution Medicines,NASDAQ
 UAL,United Airlines Holdings,NASDAQ
 MCHP,Microchip Technology Inc,NASDAQ
-RKLB,Rocket Lab Corp,NASDAQ
+AXON,Axon Enterprise,NASDAQ
 RMD,Resmed,NYSE
+SUNB,Sunbelt Rentals Holdings Inc,NYSE
 HIG,Hartford Insurance Group,NYSE
 MTD,Mettler Toledo,NYSE
-SUNB,Sunbelt Rentals Holdings Inc,NYSE
-IRM,Iron Mountain Inc,NYSE
-PCG,Pg&E,NYSE
+RVMD,Revolution Medicines,NASDAQ
 ZTS,Zoetis Class A,NYSE
+IRM,Iron Mountain Inc,NYSE
 FLEX,Flex Ltd,NASDAQ
-EXR,Extra Space Storage Reit,NYSE
-AXON,Axon Enterprise,NASDAQ
+PCG,Pg&E,NYSE
 MLM,Martin Marietta Materials,NYSE
+EXR,Extra Space Storage Reit,NYSE
+JBL,Jabil,NYSE
 WTW,Willis Towers Watson,NASDAQ
 IR,Ingersoll Rand,NYSE
-JBL,Jabil,NYSE
-DHI,D R Horton,NYSE
 ACGL,Arch Capital Group,NASDAQ
-ODFL,Old Dominion Freight Line,NASDAQ
 WDAY,Workday Class A,NASDAQ
+ODFL,Old Dominion Freight Line Inc,NASDAQ
+DHI,D R Horton,NYSE
 DG,Dollar General Corp,NYSE
-LH,Labcorp Holdings,NYSE
-CNC,Centene Corp,NYSE
 TDY,Teledyne Technologies,NYSE
+CNC,Centene Corp,NYSE
+LH,Labcorp Holdings,NYSE
 AWK,American Water Works,NYSE
-DGX,Quest Diagnostics Inc,NYSE
 LYV,Live Nation Entertainment,NYSE
+ZS,Zscaler,NASDAQ
+DGX,Quest Diagnostics Inc,NYSE
 FER,Ferrovial Nv,NASDAQ
+CPAY,Corpay,NYSE
+EME,Emcor Group,NYSE
 ADM,Archer Daniels Midland,NYSE
 DXCM,Dexcom Inc,NASDAQ
-EME,Emcor Group,NYSE
-CPAY,Corpay,NYSE
 AEE,Ameren,NYSE
-ZS,Zscaler,NASDAQ
 ATI,Ati,NYSE
-CPRT,Copart,NASDAQ
+CASY,Caseys General Stores,NASDAQ
+EQT,Eqt,NYSE
+DLTR,Dollar Tree Inc,NASDAQ
+STLD,Steel Dynamics Inc,NASDAQ
+NTRS,Northern Trust Corp,NASDAQ
+VLTO,Veralto,NYSE
+ON,On Semiconductor Corp,NASDAQ
 RPRX,Royalty Pharma Plc Class A,NASDAQ
 DTE,Dte Energy,NYSE
-VLTO,Veralto,NYSE
-CASY,Caseys General Stores,NASDAQ
-DLTR,Dollar Tree Inc,NASDAQ
-NTRS,Northern Trust,NASDAQ
-EQT,Eqt,NYSE
-ON,On Semiconductor Corp,NASDAQ
+DRI,Darden Restaurants,NYSE
+CPRT,Copart,NASDAQ
+VRSK,Verisk Analytics,NASDAQ
 MTB,M&T Bank,NYSE
 ATO,Atmos Energy,NYSE
-STLD,Steel Dynamics Inc,NASDAQ
-VRSK,Verisk Analytics,NASDAQ
-TWLO,Twilio Class A,NYSE
-EXPE,Expedia Group,NASDAQ
-QSR,Restaurants Brands International,NYSE
-CINF,Cincinnati Financial,NASDAQ
 ULTA,Ulta Beauty Inc,NASDAQ
-VRSN,Verisign,NASDAQ
-DRI,Darden Restaurants,NYSE
+QSR,Restaurants Brands International,NYSE
 CTSH,Cognizant Technology Solutions Cla,NASDAQ
-OTIS,Otis Worldwide,NYSE
-RJF,Raymond James,NYSE
-EXPD,Expeditors International Of Washin,NYSE
-ES,Eversource Energy,NYSE
 HPQ,Hp Inc,NYSE
-DOV,Dover,NYSE
+VRSN,Verisign,NASDAQ
+EXPE,Expedia Group,NASDAQ
+CINF,Cincinnati Financial,NASDAQ
 HBAN,Huntington Bancshares Inc,NASDAQ
-CNP,Centerpoint Energy,NYSE
 EL,Estee Lauder Inc Class A,NYSE
-VICI,Vici Pptys Inc,NYSE
-FISV,Fiserv,NASDAQ
-WST,West Pharmaceutical Services,NYSE
-CHD,Church And Dwight,NYSE
+RJF,Raymond James,NYSE
+ES,Eversource Energy,NYSE
+OTIS,Otis Worldwide,NYSE
+DOV,Dover,NYSE
+CNP,Centerpoint Energy,NYSE
+EXPD,Expeditors International Of Washin,NYSE
 PPG,Ppg Industries,NYSE
 LSCC,Lattice Semiconductor,NASDAQ
+CHD,Church And Dwight,NYSE
+WST,West Pharmaceutical Services,NYSE
+FISV,Fiserv,NASDAQ
 FFIV,F5,NASDAQ
+VICI,Vici Pptys Inc,NYSE
+TWLO,Twilio Class A,NYSE
 ARES,Ares Management Class A,NYSE
 FE,Firstenergy Corp,NYSE
 PPL,Ppl Corp,NYSE
-ENTG,Entegris Inc,NASDAQ
+HAL,Halliburton,NYSE
 HSY,Hershey Foods,NYSE
-Q,Qnity Electronics,NYSE
 STE,Steris,NYSE
 EIX,Edison International,NYSE
+ENTG,Entegris Inc,NASDAQ
+Q,Qnity Electronics,NYSE
+TPR,Tapestry,NYSE
 MDLN,Medline Class A,NASDAQ
-HAL,Halliburton,NYSE
+USFD,Us Foods Holding,NYSE
 FWONK,Liberty Media Series C,NASDAQ
 MSTR,Strategy Inc Class A,NASDAQ
-TPR,Tapestry,NYSE
-USFD,Us Foods Holding,NYSE
-UTHR,United Therapeutics,NASDAQ
-THC,Tenet Healthcare Corp,NYSE
-ZM,Zoom Communications Class A,NASDAQ
-OMC,Omnicom Group Inc,NYSE
-ALNY,Alnylam Pharmaceuticals,NASDAQ
-FTI,Technipfmc Plc,NYSE
-GH,Guardant Health,NASDAQ
-HUBB,Hubbell,NYSE
 CDW,Cdw,NASDAQ
+THC,Tenet Healthcare Corp,NYSE
+OMC,Omnicom Group Inc,NYSE
+UTHR,United Therapeutics,NASDAQ
+FTI,Technipfmc Plc,NYSE
+HUBB,Hubbell,NYSE
+ZM,Zoom Communications Class A,NASDAQ
+ALNY,Alnylam Pharmaceuticals,NASDAQ
 AER,Aercap Holdings,NYSE
-CFG,Citizens Financial Group Inc,NYSE
-VTRS,Viatris,NASDAQ
-FOXA,Fox Class A,NASDAQ
-MKL,Markel Group,NYSE
 CPNG,Coupang Class A,NYSE
-ROIV,Roivant Sciences Ltd,NASDAQ
-RGLD,Royal Gold,NASDAQ
+VTRS,Viatris,NASDAQ
+CFG,Citizens Financial Group Inc,NYSE
+GH,Guardant Health,NASDAQ
+MKL,Markel Group,NYSE
+FOXA,Fox Class A,NASDAQ
+RGLD,Royal Gold Inc,NASDAQ
 BR,Broadridge Financial Solutions,NYSE
-XYL,Xylem Inc,NYSE
 CMS,Cms Energy,NYSE
-PTC,Ptc,NASDAQ
+XYL,Xylem Inc,NYSE
+ROIV,Roivant Sciences Ltd,NASDAQ
 XPO,Xpo,NYSE
 NRG,Nrg Energy,NYSE
+PTC,Ptc,NASDAQ
 WWD,Woodward,NASDAQ
-PHM,Pultegroup,NYSE
 SN,Sharkninja,NYSE
-MDB,Mongodb Class A,NASDAQ
 BRO,Brown & Brown Inc,NYSE
+RBRK,Rubrik Class A,NYSE
+MDB,Mongodb Class A,NASDAQ
 WSM,Williams Sonoma,NYSE
 RF,Regions Financial,NYSE
 DD,Dupont De Nemours,NYSE
+PHM,Pultegroup,NYSE
 COIN,Coinbase Global Class A,NASDAQ
-STZ,Constellation Brands Class A,NYSE
-TEAM,Atlassian Corp Class A,NASDAQ
-NI,Nisource,NYSE
-IFF,International Flavors & Fragrances,NYSE
-ZBH,Zimmer Biomet Holdings,NYSE
-KHC,Kraft Heinz,NYSE
 RS,Reliance Steel & Aluminum,NYSE
-TROW,T Rowe Price Group,NASDAQ
-PKG,Packaging Corp Of America,NYSE
+STZ,Constellation Brands Class A,NYSE
+IFF,International Flavors & Fragrances,NYSE
+NI,Nisource,NYSE
 ITT,Itt Inc,NYSE
-INCY,Incyte Corp,NASDAQ
-PFG,Principal Financial Group Inc,NASDAQ
-EFX,Equifax,NYSE
+TEAM,Atlassian Corp Class A,NASDAQ
+TROW,T Rowe Price Group,NASDAQ
+KHC,Kraft Heinz,NYSE
 SBAC,Sba Communications Reit Corp Class,NASDAQ
-NVT,Nvent Electric Plc,NYSE
+ZBH,Zimmer Biomet Holdings,NYSE
+PFG,Principal Financial Group Inc,NASDAQ
 SW,Smurfit Westrock Plc,NYSE
-AFRM,Affirm Holdings Class A,NASDAQ
+EFX,Equifax,NYSE
+PKG,Packaging Corp Of America,NYSE
+INCY,Incyte Corp,NASDAQ
 SYF,Synchrony Financial,NYSE
-MTSI,Macom Technology Solutions,NASDAQ
-RBRK,Rubrik Class A,NYSE
-FTV,Fortive,NYSE
+NVT,Nvent Electric Plc,NYSE
 SNX,Td Synnex,NYSE
-LPLA,Lpl Financial Holdings,NASDAQ
 GPN,Global Payments Inc,NYSE
 LUV,Southwest Airlines,NYSE
-TSCO,Tractor Supply,NASDAQ
+FTV,Fortive,NYSE
+LPLA,Lpl Financial Holdings,NASDAQ
+MTSI,Macom Technology Solutions,NASDAQ
+AFRM,Affirm Holdings Class A,NASDAQ
+FTAI,Ftai Aviation,NASDAQ
 HEI-A,Heico Class A,NYSE
+BBY,Best Buy,NYSE
+TSCO,Tractor Supply,NASDAQ
 EVRG,Evergy,NASDAQ
 DOW,Dow,NYSE
-CRDO,Credo Technology Group Holding Ltd,NASDAQ
-FTAI,Ftai Aviation,NASDAQ
-AMCR,Amcor Plc,NYSE
-BBY,Best Buy,NYSE
-BAM,Brookfield Asset Management Voting,NYSE
-LNT,Alliant Energy Corp,NASDAQ
 EXE,Expand Energy,NASDAQ
-CW,Curtiss Wright,NYSE
+BAM,Brookfield Asset Management Voting,NYSE
 SWKS,Skyworks Solutions,NASDAQ
+AMCR,Amcor Plc,NYSE
+U,Unity Software,NYSE
+LNT,Alliant Energy Corp,NASDAQ
+CW,Curtiss Wright,NYSE
+TLN,Talen Energy,NASDAQ
 RVTY,Revvity,NYSE
+CRDO,Credo Technology Group Holding Ltd,NASDAQ
 ESS,Essex Property Trust Reit Inc,NYSE
+CRWV,Coreweave Class A,NASDAQ
+LDOS,Leidos Holdings,NYSE
 SNA,Snap On Inc,NYSE
 L,Loews,NYSE
-U,Unity Software,NYSE
-TSN,Tyson Foods Inc Class A,NYSE
-RBA,Rb Global,NYSE
-TLN,Talen Energy,NASDAQ
-VIK,Viking Holdings Ltd,NYSE
-CHRW,Ch Robinson Worldwide,NASDAQ
-NDSN,Nordson,NASDAQ
-J,Jacobs Solutions,NYSE
-IEX,Idex,NYSE
-LDOS,Leidos Holdings,NYSE
-APG,Api Group,NYSE
-PFGC,Performance Food Group,NYSE
-GIS,General Mills Inc,NYSE
 GEN,Gen Digital,NASDAQ
-RBC,Rbc Bearings,NYSE
-JBHT,Jb Hunt Transport Services,NASDAQ
-BALL,Ball Corp,NYSE
-CRWV,Coreweave Class A,NASDAQ
-HST,Host Hotels & Resorts Reit,NASDAQ
-CRL,Charles River Laboratories Interna,NYSE
-CF,Cf Industries Holdings Inc,NYSE
-KEY,Keycorp,NYSE
-NBIX,Neurocrine Biosciences,NASDAQ
-EXEL,Exelixis,NASDAQ
-HAS,Hasbro,NASDAQ
-TYL,Tyler Technologies,NYSE
-KIM,Kimco Realty Reit Corp,NYSE
-TPL,Texas Pacific Land,NYSE
-GPC,Genuine Parts,NYSE
-RGA,Reinsurance Group Of America,NYSE
+VIK,Viking Holdings Ltd,NYSE
+NDSN,Nordson,NASDAQ
+TSN,Tyson Foods Inc Class A,NYSE
+IEX,Idex,NYSE
+J,Jacobs Solutions,NYSE
+APG,Api Group,NYSE
+RBA,Rb Global,NYSE
+PFGC,Performance Food Group,NYSE
 AKAM,Akamai Technologies,NASDAQ
 SSNC,Ss And C Technologies Holdings,NASDAQ
-INVH,Invitation Homes,NYSE
+CHRW,Ch Robinson Worldwide,NASDAQ
+RBC,Rbc Bearings,NYSE
+CF,Cf Industries Holdings Inc,NYSE
+CRL,Charles River Laboratories Interna,NYSE
+JBHT,Jb Hunt Transport Services,NASDAQ
+BALL,Ball Corp,NYSE
 SOFI,Sofi Technologies,NASDAQ
-BBIO,Bridgebio Pharma,NASDAQ
-WRB,Wr Berkley,NYSE
-TOST,Toast Class A,NYSE
-JLL,Jones Lang Lasalle,NYSE
+TYL,Tyler Technologies,NYSE
+KEY,Keycorp,NYSE
+HST,Host Hotels & Resorts Reit,NASDAQ
+GIS,General Mills Inc,NYSE
+EXEL,Exelixis,NASDAQ
+KIM,Kimco Realty Reit Corp,NYSE
+NBIX,Neurocrine Biosciences,NASDAQ
 CACI,Caci International Inc Class A,NYSE
+TPL,Texas Pacific Land,NYSE
+TOST,Toast Class A,NYSE
+INVH,Invitation Homes,NYSE
+RGA,Reinsurance Group Of America,NYSE
+GPC,Genuine Parts,NYSE
+WRB,Wr Berkley,NYSE
+BBIO,Bridgebio Pharma,NASDAQ
+HAS,Hasbro,NASDAQ
+JLL,Jones Lang Lasalle,NYSE
+ZBRA,Zebra Technologies Class A,NASDAQ
 CSL,Carlisle Companies,NYSE
 ARMK,Aramark,NYSE
-ZBRA,Zebra Technologies Corp Class A,NASDAQ
-IP,International Paper,NYSE
-CRS,Carpenter Technology,NYSE
-PR,Permian Resources Class A,NYSE
 WCC,Wesco International,NYSE
 OVV,Ovintiv,NYSE
+PR,Permian Resources Class A,NYSE
+IONQ,Ionq,NYSE
+ALLE,Allegion Plc,NYSE
 EWBC,East West Bancorp,NASDAQ
 FCNCA,First Citizens Bancshares Class A,NASDAQ
-ALLE,Allegion Plc,NYSE
 FSLR,First Solar,NASDAQ
-MAS,Masco,NYSE
-IOT,Samsara Class A,NYSE
-OHI,Omega Healthcare Investors Reit,NYSE
-HEI,Heico,NYSE
-JAZZ,Jazz Pharmaceuticals Plc,NASDAQ
-GKOS,Glaukos,NYSE
-SWK,Stanley Black & Decker,NYSE
-WPC,W. P. Carey Reit,NYSE
+IP,International Paper,NYSE
 DOCU,Docusign,NASDAQ
+IOT,Samsara Class A,NYSE
+GKOS,Glaukos,NYSE
+HEI,Heico,NYSE
 DT,Dynatrace Inc,NYSE
-MKSI,Mks,NASDAQ
+MAS,Masco,NYSE
 RKT,Rocket Companies Inc Class A,NYSE
-SITM,Sitime,NASDAQ
-EG,Everest Group,NYSE
+SWK,Stanley Black & Decker,NYSE
+CRS,Carpenter Technology,NYSE
+JAZZ,Jazz Pharmaceuticals Plc,NASDAQ
+CHTR,Charter Communications Class A,NASDAQ
+OHI,Omega Healthcare Investors Reit,NYSE
 SMCI,Super Micro Computer Inc,NASDAQ
+RDDT,Reddit Class A,NYSE
+WPC,W. P. Carey Reit,NYSE
+EG,Everest Group,NYSE
 FDXF,Fedex Freight Holding Company Inc,NYSE
+APA,Apa,NASDAQ
+RL,Ralph Lauren Class A,NYSE
+SITM,Sitime,NASDAQ
+MKSI,Mks,NASDAQ
+CLH,Clean Harbors Inc,NYSE
+ASND,Ascendis Pharma,NASDAQ
+ECHO,Echostar Class A,NASDAQ
 FN,Fabrinet,NYSE
 MEDP,Medpace Holdings,NASDAQ
-ASND,Ascendis Pharma,NASDAQ
-CLH,Clean Harbors Inc,NYSE
-APA,Apa,NASDAQ
-CHTR,Charter Communications Class A,NASDAQ
-SUI,Sun Communities Reit,NYSE
-WY,Weyerhaeuser Reit,NYSE
-ECHO,Echostar Class A,NASDAQ
-RL,Ralph Lauren Class A,NYSE
-IONQ,Ionq,NYSE
 TW,Tradeweb Markets Inc Class A,NASDAQ
-NLY,Annaly Capital Management Reit,NYSE
+SUI,Sun Communities Reit,NYSE
 AIZ,Assurant,NYSE
-RDDT,Reddit Class A,NYSE
-MAA,Mid America Apartment Communities,NYSE
 DOC,Healthpeak Properties Inc,NYSE
-AHR,American Healthcare Reit,NYSE
 BURL,Burlington Stores,NYSE
-FICO,Fair Isaac,NYSE
-WTRG,Essential Utilities Inc,NYSE
-LECO,Lincoln Electric Holdings,NASDAQ
-REG,Regency Centers Reit Corp,NASDAQ
-GNRC,Generac Holdings,NYSE
-TRU,Transunion,NYSE
-MOD,Modine Manufacturing,NYSE
+NLY,Annaly Capital Management Reit,NYSE
 MANH,Manhattan Associates,NASDAQ
+WY,Weyerhaeuser Reit,NYSE
+GNRC,Generac Holdings,NYSE
+AHR,American Healthcare Reit,NYSE
 SCCO,Southern Copper Corp,NYSE
-AVY,Avery Dennison,NYSE
+MAA,Mid America Apartment Communities,NYSE
+LECO,Lincoln Electric Holdings,NASDAQ
+FICO,Fair Isaac,NYSE
+ELAN,Elanco Animal Health,NYSE
+WTRG,Essential Utilities Inc,NYSE
+SGI,Somnigroup International,NYSE
 BAX,Baxter International,NYSE
 TXT,Textron Inc,NYSE
+REG,Regency Centers Reit Corp,NASDAQ
+AVY,Avery Dennison,NYSE
+TRU,Transunion,NYSE
 CLX,Clorox,NYSE
-ELAN,Elanco Animal Health,NYSE
+MOD,Modine Manufacturing,NYSE
 TRMB,Trimble Inc,NASDAQ
-SGI,Somnigroup International,NYSE
 EQH,Equitable Holdings,NYSE
 SJM,Jm Smucker,NYSE
+FROG,Jfrog,NASDAQ
+NTNX,Nutanix Class A,NASDAQ
 GFL,Gfl Environmental Subordinate Voti,NYSE
 CCK,Crown Holdings Inc,NYSE
-LAMR,Lamar Advertising Company Clas,NASDAQ
-FROG,Jfrog,NASDAQ
-NVR,Nvr,NYSE
 RPM,Rpm International,NYSE
-NTNX,Nutanix Class A,NASDAQ
-TKO,Tko Group Holdings Inc Class A,NYSE
-SOLV,Solventum,NYSE
-CDE,Coeur Mining,NYSE
-BMRN,Biomarin Pharmaceutical,NASDAQ
-PEN,Penumbra,NYSE
-CSGP,Costar Group,NASDAQ
-RNR,Renaissancere Holding,NYSE
-FIS,Fidelity National Information Serv,NYSE
 COKE,Coca Cola Consolidated,NASDAQ
-EHC,Encompass Health,NYSE
-PNFP,Pinnacle Financial Partners,NYSE
-BWXT,Bwx Technologies,NYSE
-KYMR,Kymera Therapeutics,NASDAQ
-DINO,Hf Sinclair,NYSE
+SOLV,Solventum,NYSE
 BAH,Booz Allen Hamilton Holding Class,NYSE
-DPZ,Dominos Pizza,NASDAQ
-UDR,Udr Reit,NYSE
-MKC,Mccormick & Co Non-Voting,NYSE
+LAMR,Lamar Advertising Company Clas,NASDAQ
+TKO,Tko Group Holdings Inc Class A,NYSE
+CDE,Coeur Mining,NYSE
+RNR,Renaissancere Holding,NYSE
+BWXT,Bwx Technologies,NYSE
 DTM,Dt Midstream,NYSE
-LYB,Lyondellbasell Industries Class A,NYSE
+BMRN,Biomarin Pharmaceutical,NASDAQ
+FIS,Fidelity National Information Serv,NYSE
+CSGP,Costar Group,NASDAQ
+EHC,Encompass Health,NYSE
+PEN,Penumbra,NYSE
+DINO,Hf Sinclair,NYSE
+DPZ,Dominos Pizza,NASDAQ
+NVR,Nvr,NYSE
+PNFP,Pinnacle Financial Partners,NYSE
 GDDY,Godaddy Class A,NYSE
+RIVN,Rivian Automotive Class A,NASDAQ
+KYMR,Kymera Therapeutics,NASDAQ
+HII,Huntington Ingalls Industries,NYSE
+MKC,Mccormick & Co Non-Voting,NYSE
+LYB,Lyondellbasell Industries Class A,NYSE
+UDR,Udr Reit,NYSE
 SOLS,Solstice Advanced Materials Inc,NASDAQ
+UNM,Unum,NYSE
+TXRH,Texas Roadhouse,NASDAQ
+BJ,Bjs Wholesale Club Holdings,NYSE
 ELS,Equity Lifestyle Properties Reit,NYSE
 TOL,Toll Brothers,NYSE
-BJ,Bjs Wholesale Club Holdings,NYSE
-HII,Huntington Ingalls Industries,NYSE
 MTZ,Mastec,NYSE
-UNM,Unum,NYSE
-PNW,Pinnacle West,NYSE
-TXRH,Texas Roadhouse,NASDAQ
-RIVN,Rivian Automotive Class A,NASDAQ
-BG,Bunge Global Sa,NYSE
-LEN,Lennar A Class A,NYSE
 SMTC,Semtech,NASDAQ
-HALO,Halozyme Therapeutics,NASDAQ
+PNW,Pinnacle West,NYSE
 NXT,Nextpower Inc,NASDAQ
+HALO,Halozyme Therapeutics,NASDAQ
+BG,Bunge Global Sa,NYSE
+S,Sentinelone Inc Class A,NYSE
 RRX,Regal Rexnord,NYSE
 MOH,Molina Healthcare,NYSE
-GGG,Graco,NYSE
 ENSG,Ensign Group,NASDAQ
-COO,Cooper,NASDAQ
+GGG,Graco,NYSE
+BTSG,Brightspring Health Services Inc,NASDAQ
+LEN,Lennar A Class A,NYSE
 MLI,Mueller Industries,NYSE
 GWRE,Guidewire Software,NYSE
 CR,Crane,NYSE
-AMH,American Homes Rent Reit Class A,NYSE
-BTSG,Brightspring Health Services Inc,NASDAQ
-AIT,Applied Industrial Technologies,NYSE
-ROL,Rollins Inc,NYSE
-S,Sentinelone Inc Class A,NYSE
+COO,Cooper,NASDAQ
 RRC,Range Resources,NYSE
-LII,Lennox International,NYSE
-GLPI,Gaming And Leisure Properties Reit,NASDAQ
-RGEN,Repligen,NASDAQ
-ACM,Aecom,NYSE
-NXPI,Nxp Semiconductors Nv,NASDAQ
-PNR,Pentair,NYSE
-GL,Globe Life,NYSE
-FLS,Flowserve,NYSE
+ROL,Rollins Inc,NYSE
+AMH,American Homes Rent Reit Class A,NYSE
+AIT,Applied Industrial Technologies,NYSE
 FDS,Factset Research Systems,NYSE
-NYT,New York Times Class A,NYSE
-EGP,Eastgroup Properties Reit,NYSE
-JKHY,Jack Henry And Associates,NASDAQ
-FNF,Fidelity National Financial Inc,NYSE
-RMBS,Rambus,NASDAQ
+LII,Lennox International,NYSE
+FLS,Flowserve,NYSE
+ACM,Aecom,NYSE
 IT,Gartner,NYSE
-OGE,Oge Energy Corp,NYSE
+RGEN,Repligen,NASDAQ
+JKHY,Jack Henry And Associates Inc,NASDAQ
+GLPI,Gaming And Leisure Properties Reit,NASDAQ
 W,Wayfair Class A,NYSE
-FIVE,Five Below,NASDAQ
-DCI,Donaldson,NYSE
+NXPI,Nxp Semiconductors Nv,NASDAQ
+RMBS,Rambus,NASDAQ
 QXO,Qxo,NYSE
-QGEN,Qiagen,NYSE
+NYT,New York Times Class A,NYSE
+FNF,Fidelity National Financial Inc,NYSE
+GL,Globe Life,NYSE
+PNR,Pentair,NYSE
+FIVE,Five Below,NASDAQ
+EGP,Eastgroup Properties Reit,NYSE
+OGE,Oge Energy Corp,NYSE
 R,Ryder System,NYSE
-WSO,Watsco,NYSE
-OC,Owens Corning,NYSE
-BXP,Bxp,NYSE
-ALSN,Allison Transmission Holdings,NYSE
+DCI,Donaldson,NYSE
 FLUT,Flutter Entertainment Plc,NYSE
-IVZ,Invesco Ltd,NYSE
-LFUS,Littelfuse,NASDAQ
-HZN,Bright Horizon Energy Corp,NYSE
-CNH,Cnh Industrial N.V.,NYSE
-PODD,Insulet,NASDAQ
-DECK,Deckers Outdoor,NYSE
-PINS,Pinterest Class A,NYSE
-CUBE,Cubesmart Reit,NYSE
-CG,Carlyle Group Inc,NASDAQ
+OC,Owens Corning,NYSE
+QGEN,Qiagen,NYSE
 SEIC,Sei Investments,NASDAQ
-GME,Gamestop Class A,NYSE
-CPT,Camden Property Trust Reit,NYSE
+IVZ,Invesco Ltd,NYSE
+ALSN,Allison Transmission Holdings,NYSE
+WSO,Watsco,NYSE
+LFUS,Littelfuse,NASDAQ
+DECK,Deckers Outdoor,NYSE
+BXP,Bxp,NYSE
+CG,Carlyle Group Inc,NASDAQ
+CNH,Cnh Industrial N.V.,NYSE
 EVR,Evercore Class A,NYSE
-STRL,Sterling Infrastructure,NASDAQ
-AFG,American Financial Group,NYSE
-ALLY,Ally Financial Inc,NYSE
-FHN,First Horizon,NYSE
-ALGN,Align Technology,NASDAQ
+GME,Gamestop Class A,NYSE
+HZN,Bright Horizon Energy Corp,NYSE
 BWA,Borgwarner,NYSE
-AMG,Affiliated Managers Group,NYSE
+CUBE,Cubesmart Reit,NYSE
+PINS,Pinterest Class A,NYSE
+ALLY,Ally Financial Inc,NYSE
+ALGN,Align Technology,NASDAQ
 MTCH,Match Group Inc,NASDAQ
-ONTO,Onto Innovation,NYSE
+AFG,American Financial Group,NYSE
+CPT,Camden Property Trust Reit,NYSE
+FHN,First Horizon,NYSE
+STRL,Sterling Infrastructure,NASDAQ
 SCI,Service,NYSE
 AR,Antero Resources,NYSE
-SANM,Sanmina,NASDAQ
 AGNC,Agnc Investment Reit,NASDAQ
-FRT,Federal Realty Investment Trust Re,NYSE
-ALB,Albemarle,NYSE
-AYI,Acuity,NYSE
-SF,Stifel Financial,NYSE
+AMG,Affiliated Managers Group Inc,NYSE
 AA,Alcoa Corp,NYSE
+AYI,Acuity,NYSE
+PODD,Insulet,NASDAQ
+FRT,Federal Realty Investment Trust Re,NYSE
+SANM,Sanmina,NASDAQ
+ALB,Albemarle,NYSE
+PAYC,Paycom Software,NYSE
 NWSA,News Class A,NASDAQ
-BRX,Brixmor Property Group Reit Inc,NYSE
+SF,Stifel Financial,NYSE
 WTS,Watts Water Technologies Class A,NYSE
+BRX,Brixmor Property Group Reit Inc,NYSE
 AEIS,Advanced Energy Industries,NASDAQ
 KNX,Knight-Swift Transportation Holdin,NYSE
-PAYC,Paycom Software,NYSE
-VIAV,Viavi Solutions,NASDAQ
-CART,Maplebear,NASDAQ
+ONTO,Onto Innovation,NYSE
 PCOR,Procore Technologies,NYSE
-ARW,Arrow Electronics,NYSE
-CHYM,Chime Financial Class A,NASDAQ
-ADC,Agree Realty Reit,NYSE
 UHS,Universal Health Services Class B,NYSE
+CART,Maplebear,NASDAQ
+ARW,Arrow Electronics Inc,NYSE
 MOG-A,Moog Inc Class A,NYSE
-WTFC,Wintrust Financial,NASDAQ
-TTC,Toro,NYSE
-LULU,Lululemon Athletica,NASDAQ
+ADC,Agree Realty Reit,NYSE
+VIAV,Viavi Solutions,NASDAQ
+CHYM,Chime Financial Class A,NASDAQ
 AVTR,Avantor,NYSE
-ORI,Old Republic International,NYSE
+NCLH,Norwegian Cruise Line Holdings,NYSE
+WTFC,Wintrust Financial,NASDAQ
 TTEK,Tetra Tech,NASDAQ
+RAL,Ralliant,NYSE
+TTC,Toro,NYSE
+ORI,Old Republic International,NYSE
+LULU,Lululemon Athletica,NASDAQ
+DOCN,Digitalocean Holdings,NYSE
+GMED,Globus Medical Class A,NYSE
 ATR,Aptargroup,NYSE
 FOX,Fox Class B,NASDAQ
-GMED,Globus Medical Class A,NYSE
-MDGL,Madrigal Pharmaceuticals,NASDAQ
-KNSL,Kinsale Capital Group Inc,NYSE
-CGNX,Cognex,NASDAQ
 DKS,Dicks Sporting,NYSE
-DOCN,Digitalocean Holdings,NYSE
-RAL,Ralliant,NYSE
-NCLH,Norwegian Cruise Line Holdings,NYSE
+KNSL,Kinsale Capital Group Inc,NYSE
 SAIA,Saia,NASDAQ
-AXTA,Axalta Coating Systems,NYSE
+CGNX,Cognex,NASDAQ
+KMX,Carmax Inc,NYSE
+CRCL,Circle Internet Group Inc Class A,NYSE
+TWST,Twist Bioscience,NASDAQ
+MUSA,Murphy Usa,NYSE
+MDGL,Madrigal Pharmaceuticals,NASDAQ
 SSB,Southstate Bank Corp,NYSE
+HSIC,Henry Schein,NASDAQ
+GTLB,Gitlab Class A,NASDAQ
+AXTA,Axalta Coating Systems,NYSE
 LVS,Las Vegas Sands,NYSE
 BEN,Franklin Templeton,NYSE
-CRCL,Circle Internet Group Inc Class A,NYSE
-MUSA,Murphy Usa,NYSE
-HSIC,Henry Schein,NASDAQ
 OSK,Oshkosh Corp,NYSE
-IDA,Idacorp,NYSE
-CRBG,Corebridge Financial Inc,NYSE
-GTLB,Gitlab Class A,NASDAQ
-WMS,Advanced Drainage Systems,NYSE
-VOYA,Voya Financial,NYSE
-PRI,Primerica,NYSE
-HUBS,Hubspot,NYSE
-BPOP,Popular,NASDAQ
 VSAT,Viasat Inc,NASDAQ
-KMX,Carmax Inc,NYSE
+CRBG,Corebridge Financial Inc,NYSE
 AAL,American Airlines Group,NASDAQ
-TWST,Twist Bioscience,NASDAQ
+PRI,Primerica,NYSE
+VOYA,Voya Financial,NYSE
 TIGO,Millicom International Cellular,NASDAQ
-CORT,Corcept Therapeutics,NASDAQ
+IDA,Idacorp,NYSE
+WMS,Advanced Drainage Systems,NYSE
 TTMI,Ttm Technologies Inc,NASDAQ
-DKNG,Draftkings Class A,NASDAQ
-NNN,Nnn Reit,NYSE
+BPOP,Popular,NASDAQ
+HUBS,Hubspot,NYSE
+NTSK,Netskope Class A,NASDAQ
 BMNR,Bitmine Immersion Technologies,NYSE
+DKNG,Draftkings Class A,NASDAQ
+CORT,Corcept Therapeutics,NASDAQ
 ZION,Zions Bancorporation,NASDAQ
+EPAM,Epam Systems,NYSE
+NNN,Nnn Reit,NYSE
 ESI,Element Solutions Inc,NYSE
+MBGL,Mobility Global Inc,NYSE
+REXR,Rexford Industrial Realty Reit,NYSE
 SSD,Simpson Manufacturing,NYSE
 THG,Hanover Insurance Group,NYSE
-FR,First Industrial Realty Trust,NYSE
-REXR,Rexford Industrial Realty Reit,NYSE
 PCTY,Paylocity Holding Corp,NASDAQ
-CFR,Cullen Frost Bankers,TXE
-H,Hyatt Hotels Corp Class A,NYSE
-FORM,Formfactor Inc,NASDAQ
+HL,Hecla Mining,NYSE
+FR,First Industrial Realty Trust,NYSE
 VMI,Valmont Inds,NYSE
 APTV,Aptiv Plc,NYSE
-HL,Hecla Mining,NYSE
-MBGL,Mobility Global Inc,NYSE
-EPAM,Epam Systems,NYSE
-AWI,Armstrong World Industries,NYSE
-DAR,Darling Ingredients,NYSE
-VNOM,Viper Energy Inc Class A,NASDAQ
-PB,Prosperity Bancshares,NYSE
-TEM,Tempus Ai Class A,NASDAQ
-TPG,Tpg Inc Class A,NASDAQ
-TFX,Teleflex,NYSE
+CFR,Cullen Frost Bankers,TXE
+H,Hyatt Hotels Corp Class A,NYSE
 ESTC,Elastic,NYSE
-POOL,Pool,NASDAQ
-UMBF,Umb Financial,NASDAQ
-AXS,Axis Capital Holdings,NYSE
-CNM,Core & Main Inc Class A,NYSE
-NTSK,Netskope Class A,NASDAQ
-SPXC,Spx Technologies Inc,NYSE
-HLI,Houlihan Lokey Class A,NYSE
-SARO,Standardaero,NYSE
-AM,Antero Midstream,NYSE
-TKR,Timken,NYSE
-STAG,Stag Industrial Reit,NYSE
-COLB,Columbia Banking System Inc,NASDAQ
-UGI,Ugi,NYSE
-HR,Healthcare Realty Trust Inc Class,NYSE
+VNOM,Viper Energy Inc Class A,NASDAQ
+FORM,Formfactor Inc,NASDAQ
+DAR,Darling Ingredients,NYSE
+TPG,Tpg Inc Class A,NASDAQ
+TEM,Tempus Ai Class A,NASDAQ
+AWI,Armstrong World Industries,NYSE
 ASTS,Ast Spacemobile Class A,NASDAQ
-AOS,A O Smith,NYSE
+AM,Antero Midstream,NYSE
+PB,Prosperity Bancshares,NYSE
+TFX,Teleflex,NYSE
+POOL,Pool,NASDAQ
+AXS,Axis Capital Holdings,NYSE
+SPXC,Spx Technologies Inc,NYSE
+UMBF,Umb Financial,NASDAQ
+SARO,Standardaero,NYSE
+HLI,Houlihan Lokey Class A,NYSE
+CNM,Core & Main Inc Class A,NYSE
 MOS,Mosaic,NYSE
+TKR,Timken,NYSE
+COLB,Columbia Banking System Inc,NASDAQ
+STAG,Stag Industrial Reit,NYSE
+UGI,Ugi,NYSE
+CLF,Cleveland Cliffs Inc,NYSE
+DUOL,Duolingo Class A,NASDAQ
+AOS,A O Smith,NYSE
 KEX,Kirby Corp,NYSE
+HR,Healthcare Realty Trust Inc Class,NYSE
 JHX,James Hardie Industries Plc,NYSE
-MSA,Msa Safety Inc,NYSE
 LW,Lamb Weston Holdings,NYSE
 BRKR,Bruker,NASDAQ
-DUOL,Duolingo Class A,NASDAQ
 LTH,Life Time Group Holdings,NYSE
+MSA,Msa Safety Inc,NYSE
+G,Genpact,NYSE
 VFC,Vf Corp,NYSE
+EXLS,Exlservice Holdings,NASDAQ
+TTD,Trade Desk Class A,NASDAQ
 NFG,National Fuel Gas,NYSE
-CROX,Crocs,NASDAQ
+SAIC,Science Applications International,NASDAQ
 AVT,Avnet,NASDAQ
-CHE,Chemed,NYSE
 BIO,Bio Rad Laboratories Class A,NYSE
-MGM,Mgm Resorts International,NYSE
-ONON,On Holding Ag Class A,NYSE
+CROX,Crocs,NASDAQ
+CHRD,Chord Energy,NASDAQ
 MHK,Mohawk Industries,NYSE
+CHE,Chemed,NYSE
+LNC,Lincoln National Corp,NYSE
+ONON,On Holding Ag Class A,NYSE
+EMN,Eastman Chemical,NYSE
 WYNN,Wynn Resorts,NASDAQ
 VNO,Vornado Realty Trust Reit,NYSE
-G,Genpact,NYSE
-EMN,Eastman Chemical,NYSE
-ARWR,Arrowhead Pharmaceuticals,NASDAQ
-EXLS,Exlservice Holdings,NASDAQ
+MGM,Mgm Resorts International,NYSE
 WAL,Western Alliance,NYSE
-CHRD,Chord Energy,NASDAQ
-LNC,Lincoln National Corp,NYSE
-OMF,Onemain Holdings,NYSE
-CLF,Cleveland Cliffs Inc,NYSE
-ARE,Alexandria Real Estate Equities Re,NYSE
-SAIC,Science Applications International,NASDAQ
 XP,Xp Class A Inc,NASDAQ
-TTD,Trade Desk Class A,NASDAQ
+OMF,Onemain Holdings,NYSE
 GXO,Gxo Logistics,NYSE
-ELF,Elf Beauty,NYSE
 NOV,Nov,NYSE
+KTOS,Kratos Defense And Security Soluti,NASDAQ
 ETSY,Etsy,NYSE
+ARE,Alexandria Real Estate Equities Re,NYSE
+ULS,Ul Solutions Inc Class A,NYSE
+ELF,Elf Beauty,NYSE
+BSY,Bentley Systems Class B,NASDAQ
+AAON,Aaon,NASDAQ
 CBSH,Commerce Bancshares,NASDAQ
 AXSM,Axsome Therapeutics,NASDAQ
-BSY,Bentley Systems Class B,NASDAQ
-KTOS,Kratos Defense And Security Soluti,NASDAQ
-AAON,Aaon,NASDAQ
-LAD,Lithia Motors Class A,NYSE
-ULS,Ul Solutions Inc Class A,NYSE
 CHDN,Churchill Downs Inc,NASDAQ
-GFS,Globalfoundries,NASDAQ
+ARWR,Arrowhead Pharmaceuticals,NASDAQ
 OWL,Blue Owl Capital Class A,NYSE
-CAG,Conagra Brands,NYSE
-VNT,Vontier,NYSE
-PRMB,Primo Brands Class A,NYSE
-HXL,Hexcel,NYSE
-CZR,Caesars Entertainment Inc,NASDAQ
-TAP,Molson Coors Brewing Class B,NYSE
-MKTX,Marketaxess Holdings,NASDAQ
-NXST,Nexstar Media Group,NASDAQ
-FAF,First American Financial Corp,NYSE
-MIDD,Middleby,NASDAQ
+LAD,Lithia Motors Class A,NYSE
 WFRD,Weatherford International Corp,NASDAQ
-ADT,Adt Inc,NYSE
-FCN,Fti Consulting,NYSE
+VNT,Vontier,NYSE
+GFS,Globalfoundries,NASDAQ
+CAG,Conagra Brands,NYSE
+PRMB,Primo Brands Class A,NYSE
+NXST,Nexstar Media Group,NASDAQ
+CZR,Caesars Entertainment Inc,NASDAQ
+HXL,Hexcel,NYSE
 CHWY,Chewy Class A,NYSE
-HRB,H&R Block Inc,NYSE
-GTES,Gates Industrial Plc,NYSE
-CRUS,Cirrus Logic,NASDAQ
-LYFT,Lyft Class A,NASDAQ
+MIDD,Middleby,NASDAQ
+FAF,First American Financial Corp,NYSE
 CAVA,Cava Group,NYSE
+TAP,Molson Coors Brewing Class B,NYSE
+HRB,H&R Block Inc,NYSE
+LYFT,Lyft Class A,NASDAQ
+FCN,Fti Consulting Inc,NYSE
+ADT,Adt Inc,NYSE
 OLLI,Ollies Bargain Outlet Holdings,NASDAQ
-INGR,Ingredion,NYSE
+GTES,Gates Industrial Plc,NYSE
+CRUS,Cirrus Logic Inc,NASDAQ
+CELH,Celsius Holdings,NASDAQ
 WEX,Wex Inc,NYSE
 WH,Wyndham Hotels Resorts,NYSE
+INGR,Ingredion,NYSE
 ST,Sensata Technologies Holding Plc,NYSE
-CTVA,Corteva,NYSE
-RYN,Rayonier Reit Inc,NYSE
-CELH,Celsius Holdings,NASDAQ
-MTG,Mgic Investment,NYSE
-AGCO,Agco,NYSE
-DVA,Davita Inc,NYSE
-FBIN,Fortune Brands Innovations,NYSE
-FNB,Fnb Corp,NYSE
-SIRI,Siriusxm Holdings,NASDAQ
-LLYVK,Liberty Live Holdings Inc Series C,NASDAQ
-JEF,Jefferies Financial Group Inc,NYSE
-AVAV,Aerovironment,NASDAQ
-HRL,Hormel Foods Corp,NYSE
 IREN,Iren,NASDAQ
-EXP,Eagle Materials Inc,NYSE
-DY,Dycom Industries Inc,NYSE
-BLDR,Builders Firstsource,NYSE
-VSNT,Versant Media Group Inc Class A,NASDAQ
-LSTR,Landstar System,NASDAQ
-RNG,Ringcentral Class A,NYSE
+AGCO,Agco,NYSE
+MTG,Mgic Investment,NYSE
+RYN,Rayonier Reit Inc,NYSE
+SIRI,Siriusxm Holdings,NASDAQ
+AVAV,Aerovironment,NASDAQ
+LLYVK,Liberty Live Holdings Inc Series C,NASDAQ
+FNB,Fnb Corp,NYSE
+FBIN,Fortune Brands Innovations,NYSE
+CTVA,Corteva,NYSE
+DVA,Davita Inc,NYSE
+JEF,Jefferies Financial Group Inc,NYSE
 AUR,Aurora Innovation Class A,NASDAQ
-MSGK,Msg Knickerbockers Class A,NYSE
+DY,Dycom Industries Inc,NYSE
+HRL,Hormel Foods Corp,NYSE
+VSNT,Versant Media Group Inc Class A,NASDAQ
+MP,Mp Materials Class A,NYSE
+EXP,Eagle Materials Inc,NYSE
+RNG,Ringcentral Class A,NYSE
+BLDR,Builders Firstsource,NYSE
+LSTR,Landstar System,NASDAQ
+BEPC,Brookfield Renewable Subordinate V,NYSE
 RLI,Rli Corp,NYSE
-VKTX,Viking Therapeutics,NASDAQ
-CE,Celanese,NYSE
-SITE,Siteone Landscape Supply Inc,NYSE
+MSGK,Msg Knickerbockers Class A,NYSE
 LEA,Lear,NYSE
 VVV,Valvoline,NYSE
 POWL,Powell Industries Inc,NASDAQ
-MP,Mp Materials Class A,NYSE
 DOX,Amdocs,NASDAQ
+M,Macys,NYSE
 MTDR,Matador Resources,NYSE
+SITE,Siteone Landscape Supply Inc,NYSE
+MSM,Msc Industrial Class A,NYSE
 SHC,Sotera Health Company,NASDAQ
+CE,Celanese,NYSE
+TREX,Trex,NYSE
+APPF,Appfolio Class A,NASDAQ
+VKTX,Viking Therapeutics,NASDAQ
+AS,Amer Sports Inc,NYSE
+UHAL-B,U Haul Non Voting Series N,NYSE
+RYAN,Ryan Specialty Holdings Class A,NYSE
+FPS,Forgent Power Solutions Class A,NYSE
 FND,Floor Decor Holdings Class A,NYSE
 BILL,Bill Holdings,NYSE
-UHAL-B,U Haul Non Voting Series N,NYSE
-BEPC,Brookfield Renewable Subordinate V,NYSE
-AS,Amer Sports Inc,NYSE
-M,Macys,NYSE
-TREX,Trex,NYSE
-MSM,Msc Industrial Class A,NYSE
 DBX,Dropbox Inc Class A,NASDAQ
-RYAN,Ryan Specialty Holdings Class A,NYSE
-TNL,Travel Leisure,NYSE
-IONS,Ionis Pharmaceuticals,NASDAQ
 VIRT,Virtu Financial Class A,NYSE
-CUZ,Cousins Properties Reit Inc,NYSE
-MTN,Vail Resorts,NYSE
-WTM,White Mountains Insurance Group,NYSE
-APPF,Appfolio Class A,NASDAQ
-GSAT,Globalstar Voting,NASDAQ
-FPS,Forgent Power Solutions Class A,NYSE
 RITM,Rithm Capital,NYSE
-LPX,Louisiana Pacific,NYSE
+TNL,Travel Leisure,NYSE
+MTN,Vail Resorts,NYSE
 LKQ,Lkq Corp,NASDAQ
+WTM,White Mountains Insurance Group,NYSE
+GSAT,Globalstar Voting,NASDAQ
+IONS,Ionis Pharmaceuticals,NASDAQ
+CUZ,Cousins Properties Reit Inc,NYSE
 SFM,Sprouts Farmers Market Inc,NASDAQ
-SON,Sonoco Products,NYSE
+LPX,Louisiana Pacific,NYSE
 BC,Brunswick Corp,NYSE
-ECG,Everus Construction Group,NYSE
-OZK,Bank Ozk,NASDAQ
-EPR,Epr Properties Reit,NYSE
+SON,Sonoco Products,NYSE
+KBR,Kbr Inc,NYSE
 COLD,Americold Realty Inc Trust,NYSE
 JBS,Jbs N V Nv Class A,NYSE
-KBR,Kbr Inc,NYSE
-ALGM,Allegro Microsystems Inc,NASDAQ
-CCC,Ccc Intelligent Solutions Holdings,NASDAQ
-ESAB,Esab,NYSE
+ECG,Everus Construction Group,NYSE
 GAP,Gap,NYSE
-OCTV,Octave Intelligence Plc Class B,NASDAQ
-ALK,Alaska Air Group,NYSE
+OZK,Bank Ozk,NASDAQ
+EPR,Epr Properties Reit,NYSE
+ESAB,Esab,NYSE
 AN,Autonation,NYSE
 BROS,Dutch Bros Class A,NYSE
-AMKR,Amkor Technology Inc,NASDAQ
-Z,Zillow Group Class C,NASDAQ
-NEU,Newmarket,NYSE
+ALK,Alaska Air Group,NYSE
+CCC,Ccc Intelligent Solutions Holdings,NASDAQ
+ALGM,Allegro Microsystems Inc,NASDAQ
+OCTV,Octave Intelligence Plc Class B,NASDAQ
 GNTX,Gentex,NASDAQ
 PVH,Pvh,NYSE
+NEU,Newmarket,NYSE
+AMKR,Amkor Technology Inc,NASDAQ
+Z,Zillow Group Class C,NASDAQ
+WULF,Terawulf,NASDAQ
 WING,Wingstop,NASDAQ
+AMTM,Amentum Holdings,NYSE
 BYD,Boyd Gaming,NYSE
+PRIM,Primoris Services,NYSE
+NVST,Envista Holdings,NYSE
 KRC,Kilroy Realty Reit,NYSE
 CWEN,Clearway Energy Inc Class C,NYSE
-FIG,Figma Class A,NYSE
 PAG,Penske Automotive Group Voting,NYSE
-FIGR,Figure Technology Solutions Class,NASDAQ
-AMTM,Amentum Holdings,NYSE
-NVST,Envista Holdings,NYSE
-PRIM,Primoris Services,NYSE
-MORN,Morningstar,NASDAQ
-WULF,Terawulf,NASDAQ
 STWD,Starwood Property Trust Reit Inc,NYSE
-MDU,Mdu Resources Group,NYSE
-BF-B,Brown Forman Class B,NYSE
+FIGR,Figure Technology Solutions Class,NASDAQ
+MORN,Morningstar,NASDAQ
 PLNT,Planet Fitness Class A,NYSE
-PATH,Uipath Inc Class A,NYSE
-VICR,Vicor,NASDAQ
-CPB,Campbell Soup,NASDAQ
-KD,Kyndryl Holdings,NYSE
+FIG,Figma Class A,NYSE
+MDU,Mdu Resources Group,NYSE
 PL,Planet Labs Class A,NYSE
-DOCS,Doximity Class A,NYSE
-MRP,Millrose Properties Inc Class A,NYSE
-FRHC,Freedom Holding,NASDAQ
-JAN,Janus Living Inc Class A,NYSE
-NWS,News Class B,NASDAQ
+BF-B,Brown Forman Class B,NYSE
+PATH,Uipath Inc Class A,NYSE
+KD,Kyndryl Holdings,NYSE
+CPB,Campbell Soup,NASDAQ
+VICR,Vicor,NASDAQ
 ACI,Albertsons Company Class A,NYSE
-CHH,Choice Hotels International,NYSE
-MAT,Mattel,NASDAQ
-SMMT,Summit Therapeutics,NASDAQ
+DOCS,Doximity Class A,NYSE
+FRHC,Freedom Holding,NASDAQ
 LOAR,Loar Holdings,NYSE
+MRP,Millrose Properties Inc Class A,NYSE
+NWS,News Class B,NASDAQ
+JAN,Janus Living Inc Class A,NYSE
 UI,Ubiquiti,NYSE
 RHI,Robert Half,NYSE
-DLB,Dolby Laboratories Class A,NYSE
+CHH,Choice Hotels International,NYSE
+SMMT,Summit Therapeutics,NASDAQ
+MAT,Mattel,NASDAQ
 THO,Thor Industries,NYSE
+PSN,Parsons Corp,NYSE
 SLGN,Silgan Holdings,NYSE
 IESC,Ies,NASDAQ
-PSN,Parsons Corp,NYSE
+DLB,Dolby Laboratories Class A,NYSE
+APLD,Applied Digital,NASDAQ
 WSC,Willscot Holdings Class A,NASDAQ
+OKLO,Oklo Class A,NYSE
 LAZ,Lazard,NYSE
 OLED,Universal Display Corp,NASDAQ
+BBWI,Bath And Body Works,NYSE
 HAYW,Hayward Holdings,NYSE
 GPK,Graphic Packaging Holding,NYSE
-APLD,Applied Digital,NASDAQ
 FRPT,Freshpet,NASDAQ
-BBWI,Bath And Body Works,NYSE
-AAOI,Applied Optoelectronics,NASDAQ
-OKLO,Oklo Class A,NYSE
-LOPE,Grand Canyon Education,NASDAQ
 DRS,Leonardo Drs Inc,NASDAQ
+LOPE,Grand Canyon Education,NASDAQ
 PS,Pershing Square Inc,NYSE
 ENPH,Enphase Energy,NASDAQ
-HLNE,Hamilton Lane Class A,NASDAQ
-AUGO,Aura Minerals Inc,NASDAQ
+AAOI,Applied Optoelectronics,NASDAQ
 POST,Post Holdings,NYSE
 AGO,Assured Guaranty Ltd,NYSE
+AUGO,Aura Minerals Inc,NASDAQ
+HLNE,Hamilton Lane Class A,NASDAQ
 FHB,First Hawaiian,NASDAQ
 FWONA,Liberty Media Series A,NASDAQ
 SLM,Slm Corp,NASDAQ
 CAR,Avis Budget Group,NASDAQ
-PEGA,Pegasystems,NASDAQ
 KVYO,Klaviyo Series A,NYSE
-YETI,Yeti Holdings,NYSE
-SMG,Scotts Miracle Gro,NYSE
-CBC,Central Bancompany Class A,NASDAQ
+PEGA,Pegasystems,NASDAQ
 SYM,Symbotic Class A,NASDAQ
-PPLI,People,NASDAQ
 FOUR,Shift4 Payments Class A,NYSE
+SMG,Scotts Miracle Gro,NYSE
+YETI,Yeti Holdings,NYSE
+PPLI,People,NASDAQ
+CBC,Central Bancompany Class A,NASDAQ
+SAIL,Sailpoint,NASDAQ
 INGM,Ingram Micro Holding,NYSE
 LLYVA,Liberty Live Holdings Inc Series A,NASDAQ
-SAIL,Sailpoint,NASDAQ
-BOKF,Bok Financial Corp,NASDAQ
 BFAM,Bright Horizons Family Solutions,NYSE
-HHH,Howard Hughes Holdings Inc,NYSE
+BOKF,Bok Financial Corp,NASDAQ
 LB,Landbridge Class A,NYSE
 CACC,Credit Acceptance Corp,NASDAQ
-CAI,Caris Life Sciences,NASDAQ
-GLXY,Galaxy Digital Inc Class A,NASDAQ
-LBTYA,Liberty Global Ltd Class A,NASDAQ
+HHH,Howard Hughes Holdings Inc,NYSE
 KRMN,Karman Holdings Inc,NYSE
+GLXY,Galaxy Digital Inc Class A,NASDAQ
+CAI,Caris Life Sciences,NASDAQ
+LBTYA,Liberty Global Ltd Class A,NASDAQ
 WLK,Westlake Corp,NYSE
 LINE,Lineage,NASDAQ
+QNT,Quantinuum Inc Class A,NASDAQ
 BIRK,Birkenstock Holding Plc,NYSE
 IPGP,Ipg Photonics Corp,NASDAQ
-BHF,Brighthouse Financial,NASDAQ
 INIO,Innio N V Nv,NASDAQ
+BHF,Brighthouse Financial,NASDAQ
 LBTYK,Liberty Global Ltd Class C,NASDAQ
-QNT,Quantinuum Inc Class A,NASDAQ
 DDS,Dillards Class A,TXE
+QS,Quantumscape Class A,NASDAQ
 BF-A,Brown Forman Class A,NYSE
 COLM,Columbia Sportswear,NASDAQ
-QS,Quantumscape Class A,NASDAQ
 SNDR,Schneider National Class B,NYSE
 REYN,Reynolds Consumer Products Inc,NASDAQ
 PPC,Pilgrims Pride Corp,NASDAQ
@@ -1017,8 +1016,8 @@ MWH,Solv Energy Class A Inc,NASDAQ
 ZG,Zillow Group Class A,NASDAQ
 SEB,Seaboard,Nyse Mkt Llc
 DPC,Dpc Holdings Plc,NYSE
-TFSL,Tfs Financial Corp,NASDAQ
 SFD,Smithfield Foods,NASDAQ
+TFSL,Tfs Financial Corp,NASDAQ
 JMKE,Jersey Mikes Subs Inc Class A,NYSE
 CNA,Cna Financial Corp,NYSE
 NIQ,Niq Global Intelligence Plc,NYSE
